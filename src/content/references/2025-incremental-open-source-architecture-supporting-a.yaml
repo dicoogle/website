@@ -1,0 +1,23 @@
+title: Incremental Open Source Architecture Supporting a High Availability National PACS
+authors:
+  - R. Jesus
+  - T. Baptista
+  - E. Pinho
+  - L. Bastião
+  - C. Costa
+venue: IEEE 13th International Conference on Healthcare Informatics (ICHI 2025)
+year: 2025
+category: conference
+link: https://doi.org/10.1109/ICHI64645.2025.00058
+bibtex: |
+  @inproceedings{jesus2025incremental,
+    title={Incremental Open Source Architecture Supporting a High Availability National PACS},
+    url={http://dx.doi.org/10.1109/ichi64645.2025.00058},
+    DOI={10.1109/ichi64645.2025.00058},
+    booktitle={2025 IEEE 13th International Conference on Healthcare Informatics (ICHI)},
+    publisher={IEEE},
+    author={Jesus, Rui and Baptista, Tibério and Pinho, Eduardo and Silva, Luís Bastião and Costa, Carlos},
+    year={2025},
+    month=June,
+    pages={444--451}
+  }

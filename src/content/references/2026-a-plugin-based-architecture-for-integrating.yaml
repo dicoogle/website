@@ -1,0 +1,25 @@
+title: A Plugin-Based Architecture for Integrating AI Services in an Open-Source PACS
+authors:
+  - R. Jesus
+  - L. Bastião
+  - M. Gestal Pose
+  - C. Costa
+venue: Journal of Imaging Informatics in Medicine, vol. 39, no. 6
+year: 2026
+category: journal
+link: https://doi.org/10.1007/s10278-026-01856-9
+bibtex: |
+  @article{jesus2026plugin,
+    title={A Plugin-Based Architecture for Integrating AI Services in an Open-Source PACS},
+    volume={39},
+    ISSN={2948-2933},
+    url={http://dx.doi.org/10.1007/s10278-026-01856-9},
+    DOI={10.1007/s10278-026-01856-9},
+    number={6},
+    journal={Journal of Imaging Informatics in Medicine},
+    publisher={Springer Science and Business Media LLC},
+    author={Jesus, Rui and Silva, Luís Bastião and Pose, Marcos Gestal and Costa, Carlos},
+    year={2026},
+    month=Feb,
+    pages={4924--4942}
+  }

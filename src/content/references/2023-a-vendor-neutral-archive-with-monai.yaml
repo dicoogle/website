@@ -1,9 +1,22 @@
 title: A Vendor Neutral Archive with MONAI for Automatic Medical Image Analysis
 authors:
   - R. Jesus
+  - J. Frias
   - L. Bastião
   - C. Costa
-  - J.Frias
-venue: IEEE 36th International Symposium on Computer-Based Medical Systems
+venue: IEEE 36th International Symposium on Computer-Based Medical Systems (CBMS 2023), L'Aquila, Italy
 year: 2023
 category: conference
+link: https://doi.org/10.1109/CBMS58004.2023.00191
+bibtex: |
+  @inproceedings{jesus2023monai,
+    title={A Vendor Neutral Archive with MONAI for Automatic Medical Image Analysis},
+    url={http://dx.doi.org/10.1109/cbms58004.2023.00191},
+    DOI={10.1109/cbms58004.2023.00191},
+    booktitle={2023 IEEE 36th International Symposium on Computer-Based Medical Systems (CBMS)},
+    publisher={IEEE},
+    author={Jesus, Rui and Frias, José and Silva, Luís Bastião and Costa, Carlos},
+    year={2023},
+    month=June,
+    pages={53--56}
+  }

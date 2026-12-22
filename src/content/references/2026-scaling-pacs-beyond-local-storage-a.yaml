@@ -1,0 +1,22 @@
+title: "Scaling PACS Beyond Local Storage: A Unified Architecture for DICOM Metadata and Pixel Persistence in Distributed Environments"
+authors:
+  - S. Agostinho
+  - L. Godinho
+  - C. Costa
+  - L. Bastião
+venue: IEEE 39th International Symposium on Computer-Based Medical Systems (CBMS 2026), Limassol, Cyprus
+year: 2026
+category: conference
+link: https://doi.org/10.1109/CBMS69103.2026.00199
+bibtex: |
+  @inproceedings{agostinho2026scaling,
+    title={Scaling PACS Beyond Local Storage: A Unified Architecture for DICOM Metadata and Pixel Persistence in Distributed Environments},
+    url={http://dx.doi.org/10.1109/cbms69103.2026.00199},
+    DOI={10.1109/cbms69103.2026.00199},
+    booktitle={2026 IEEE 39th International Symposium on Computer-Based Medical Systems (CBMS)},
+    publisher={IEEE},
+    author={Agostinho, Shelton and Godinho, Luís and Costa, Carlos and Bastião, Luís},
+    year={2026},
+    month=June,
+    pages={963--966}
+  }

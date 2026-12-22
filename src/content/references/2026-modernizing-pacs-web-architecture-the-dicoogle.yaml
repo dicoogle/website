@@ -1,0 +1,22 @@
+title: "Modernizing PACS Web Architecture: The Dicoogle-Next Platform"
+authors:
+  - L. Godinho
+  - S. Agostinho
+  - C. Costa
+  - L. Bastião
+venue: IEEE 39th International Symposium on Computer-Based Medical Systems (CBMS 2026), Limassol, Cyprus
+year: 2026
+category: conference
+link: https://doi.org/10.1109/CBMS69103.2026.00170
+bibtex: |
+  @inproceedings{godinho2026dicooglenext,
+    title={Modernizing PACS Web Architecture: The Dicoogle-Next Platform},
+    url={http://dx.doi.org/10.1109/cbms69103.2026.00170},
+    DOI={10.1109/cbms69103.2026.00170},
+    booktitle={2026 IEEE 39th International Symposium on Computer-Based Medical Systems (CBMS)},
+    publisher={IEEE},
+    author={Godinho, Luís and Agostinho, Shelton and Costa, Carlos and Bastião, Luís},
+    year={2026},
+    month=June,
+    pages={854--855}
+  }

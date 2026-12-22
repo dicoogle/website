@@ -1,0 +1,26 @@
+title: Secure Integration of Image Analysis Services in Cloud-Based PACS Using an Anonymization Framework
+authors:
+  - R. Jesus
+  - L. Godinho
+  - E. Pinho
+  - S. Agostinho
+  - L. Bastião
+  - C. Costa
+venue: 17th ACM International Conference on Bioinformatics, Computational Biology and Health Informatics (ACM-BCB 2026), Calabria, Italy
+year: 2026
+category: conference
+link: https://doi.org/10.1145/3807503.3819446
+bibtex: |
+  @inproceedings{jesus2026secure,
+    series={BCB ’26},
+    title={Secure Integration of Image Analysis Services in Cloud-Based PACS Using an Anonymization Framework},
+    url={http://dx.doi.org/10.1145/3807503.3819446},
+    DOI={10.1145/3807503.3819446},
+    booktitle={Proceedings of the 17th ACM International Conference on Bioinformatics, Computational Biology and Health Informatics},
+    publisher={ACM},
+    author={Jesus, Rui and Godinho, Luís and Pinho, Eduardo and Agostinho, Shelton and Silva, Luís Bastião and Costa, Carlos},
+    year={2026},
+    month=June,
+    pages={1--6},
+    collection={BCB ’26}
+  }
