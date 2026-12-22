@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import { links } from '../data/site';
 
@@ -38,7 +39,7 @@ const docs = [
       {
         docs.map((d) => (
           <a class="card doc-card" href={d.href} rel="noopener">
-            <img src={d.icon} alt="" width="64" height="64" />
+            <img src={url(d.icon)} alt="" width="64" height="64" />
             <h2>{d.title}</h2>
             <p>{d.text}</p>
             <span class="link-arrow">View more</span>

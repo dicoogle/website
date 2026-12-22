@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import { links, contact } from '../data/site';
 ---
@@ -15,7 +16,7 @@ import { links, contact } from '../data/site';
   <section class="section">
     <div class="container grid grid-2">
       <article class="card org">
-        <img src="/images/partners/logo_bioinformatics.png" alt="UA.PT Bioinformatics" class="org-logo" />
+        <img src={url('/images/partners/logo_bioinformatics.png')} alt="UA.PT Bioinformatics" class="org-logo" />
         <span class="eyebrow">Who we are</span>
         <h2>UA.PT Bioinformatics</h2>
         <p>
@@ -31,7 +32,7 @@ import { links, contact } from '../data/site';
       </article>
 
       <article class="card org">
-        <img src="/images/partners/logo_bmd.svg" alt="BMD Software" class="org-logo" />
+        <img src={url('/images/partners/logo_bmd.svg')} alt="BMD Software" class="org-logo" />
         <span class="eyebrow">Partners</span>
         <h2>BMD Software</h2>
         <p>

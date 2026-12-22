@@ -24,7 +24,10 @@ interface RawRelease {
 async function loadRaw(): Promise<RawRelease[]> {
   try {
     const res = await fetch('https://api.github.com/repos/dicoogle/dicoogle/releases?per_page=100', {
-      headers: { Accept: 'application/vnd.github+json' },
+      headers: {
+        Accept: 'application/vnd.github+json',
+        ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+      },
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`GitHub API ${res.status}`);

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import { links } from '../data/site';
 import { getReleases } from '../data/releases';
@@ -62,7 +63,7 @@ const stats = [
           allows the quick development of new functionalities, due the availability of a Software Development Kit (SDK).
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/downloads">Download v{latest.tag}</a>
+          <a class="btn btn-primary" href={url('/downloads')}>Download v{latest.tag}</a>
           <a class="btn btn-outline" href={links.github} rel="noopener">View on GitHub</a>
         </div>
       </div>
@@ -72,7 +73,7 @@ const stats = [
           {
             slides.map((s, i) => (
               <img
-                src={s.src}
+                src={url(s.src)}
                 alt={s.alt}
                 width="1304"
                 height="638"
@@ -115,11 +116,11 @@ const stats = [
           applications.map((a) => (
             <article class="card app-card">
               <div class="icon-badge icon-badge-lg">
-                <img src={a.icon} alt="" width="40" height="40" />
+                <img src={url(a.icon)} alt="" width="40" height="40" />
               </div>
               <h3>{a.title}</h3>
               <p>{a.text}</p>
-              <a class="link-arrow" href={a.link.href}>{a.link.label}</a>
+              <a class="link-arrow" href={url(a.link.href)}>{a.link.label}</a>
             </article>
           ))
         }
@@ -139,7 +140,7 @@ const stats = [
           features.map((f) => (
             <article class="card">
               <div class="icon-badge">
-                <img src={`/images/features/${f.icon}.svg`} alt="" />
+                <img src={url(`/images/features/${f.icon}.svg`)} alt="" />
               </div>
               <h3>{f.title}</h3>
               <ul class="check-list">
@@ -164,10 +165,10 @@ const stats = [
           </p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-light" href="/downloads">Download</a>
-          <a class="btn btn-ghost-light" href="/documentation">Documentation</a>
+          <a class="btn btn-light" href={url('/downloads')}>Download</a>
+          <a class="btn btn-ghost-light" href={url('/documentation')}>Documentation</a>
           <a class="btn btn-ghost-light" href={links.github} rel="noopener">View on GitHub</a>
-          <a class="btn btn-ghost-light" href="/references">References</a>
+          <a class="btn btn-ghost-light" href={url('/references')}>References</a>
         </div>
       </div>
     </div>

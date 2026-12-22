@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { nav, partners, funding } from '../data/site';
+import { url, stripBase } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -12,7 +13,7 @@ const {
   description = 'Dicoogle is an open source Picture Archiving and Communications System (PACS) archive with a modular, plugin-based architecture.',
 } = Astro.props;
 const fullTitle = title ? `Dicoogle - ${title}` : 'Dicoogle - Open-source PACS';
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
 ---
 
 <!doctype html>
@@ -20,18 +21,18 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href={url('/favicon.ico')} />
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/screens/01.png" />
+    <meta property="og:image" content={new URL(url('/images/screens/01.png'), Astro.site ?? Astro.url).href} />
     <title>{fullTitle}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand" aria-label="Dicoogle home">
-          <img src="/images/logo.svg" alt="Dicoogle" width="168" height="31" />
+        <a href={url('/')} class="brand" aria-label="Dicoogle home">
+          <img src={url('/images/logo.svg')} alt="Dicoogle" width="168" height="31" />
         </a>
         <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
           <span></span><span></span><span></span>
@@ -39,7 +40,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <nav id="site-nav" class="site-nav">
           {
             nav.map((item) => (
-              <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+              <a href={url(item.href)} aria-current={path === item.href ? 'page' : undefined}>
                 {item.label}
               </a>
             ))
@@ -63,7 +64,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             partners.map((p) => (
               <li>
                 <a href={p.href} rel="noopener" title={p.name}>
-                  <img src={p.logo} alt={p.name} width={p.width} height={p.height} loading="lazy" />
+                  <img src={url(p.logo)} alt={p.name} width={p.width} height={p.height} loading="lazy" />
                 </a>
               </li>
             ))
