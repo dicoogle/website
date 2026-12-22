@@ -26,6 +26,22 @@ src/
 public/images/            Logo, hero slides, icons, partner logos
 ```
 
+## Deployment
+
+`.github/workflows/deploy.yml` builds the site and deploys it to GitHub Pages at
+https://dicoogle.github.io/website/. It runs on every push to `main`, on a `dicoogle-release`
+repository dispatch, daily at 05:00 UTC, and on demand from the Actions tab.
+
+To redeploy when Dicoogle publishes a release, add this step to the release workflow in `dicoogle/dicoogle`
+(it needs a token with access to this repo):
+
+```sh
+gh api repos/dicoogle/website/dispatches -f event_type=dicoogle-release
+```
+
+The base path is set automatically. If a custom domain such as `dicoogle.com` is configured in
+Settings → Pages, the site moves to the domain root on the next deploy with no code change.
+
 ## Content updates
 
 The site is static: content changes go live when the site is rebuilt. The deploy pipeline should run on:
