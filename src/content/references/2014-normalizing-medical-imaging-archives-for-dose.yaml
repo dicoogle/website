@@ -1,0 +1,103 @@
+title: Normalizing medical imaging archives for dose quality assurance and productivity auditing
+authors:
+  - M. Santos
+  - L. Ribeiro
+  - L. Bastião
+  - J. Oliveira
+  - C. Costa
+venue: IEEE International Symposium on Medical Measurement and Applications (MeMeA 2014). Lisbon, Portugal.
+year: 2014
+category: conference
+link: http://ieeexplore.ieee.org/document/6860112
+bibtex: |
+  @INPROCEEDINGS{6860112, 
+  author={L. A. B. Silva and L. Ribeiro and C. Costa and J. L. Oliveira and M. Santos}, 
+  booktitle={2014 IEEE International Symposium on Medical Measurements and Applications (MeMeA)}, 
+  title={Normalizing medical imaging archives for dose quality assurance and productivity auditing}, 
+  year={2014}, 
+  volume={}, 
+  number={}, 
+  pages={1-6}, 
+  keywords={PACS;auditing;computerised tomography;data analysis;diagnostic radiography;dosimetry;medical information systems;monitoring;optimisation;patient care;productivity;protocols;quality assurance;CT planning;X-ray planning;care service flow measurement;care service flow optimization;clinical indication;clinical purpose;continuous quality indicator monitoring;crucial benchmarking factor indicators;dose quality assurance;dose usage indicators;efficiency indicators;examination-specific scan application;examination-specific scan tailoring;healthcare centers;image acquisition;medical imaging archive normalization;medical institutions;medical staff confidentiality;medical staff privacy;monitoring data aggregation;monitoring data normalization;patient age;patient body region;patient confidentiality;patient dose;patient privacy;patient size;productivity auditing;productivity indicators;protocol procedure quality;protocols;quality metric analysis;radiation exposure situation planning;software tool;Computed tomography;DICOM;Measurement;Monitoring;Picture archiving and communication systems;Productivity;DICOM;Medical Imaging;Monitoring;PACS;Quality of Service}, 
+  doi={10.1109/MeMeA.2014.6860112}, 
+  ISSN={}, 
+  month={June},}
+endnote: |
+  TY  - CONF
+  TI  - Normalizing medical imaging archives for dose quality assurance and productivity auditing
+  T2  - 2014 IEEE International Symposium on Medical Measurements and Applications (MeMeA)
+  SP  - 1
+  EP  - 6
+  AU  - L. A. B. Silva
+  AU  - L. Ribeiro
+  AU  - C. Costa
+  AU  - J. L. Oliveira
+  AU  - M. Santos
+  PY  - 2014
+  KW  - PACS
+  KW  - auditing
+  KW  - computerised tomography
+  KW  - data analysis
+  KW  - diagnostic radiography
+  KW  - dosimetry
+  KW  - medical information systems
+  KW  - monitoring
+  KW  - optimisation
+  KW  - patient care
+  KW  - productivity
+  KW  - protocols
+  KW  - quality assurance
+  KW  - CT planning
+  KW  - X-ray planning
+  KW  - care service flow measurement
+  KW  - care service flow optimization
+  KW  - clinical indication
+  KW  - clinical purpose
+  KW  - continuous quality indicator monitoring
+  KW  - crucial benchmarking factor indicators
+  KW  - dose quality assurance
+  KW  - dose usage indicators
+  KW  - efficiency indicators
+  KW  - examination-specific scan application
+  KW  - examination-specific scan tailoring
+  KW  - healthcare centers
+  KW  - image acquisition
+  KW  - medical imaging archive normalization
+  KW  - medical institutions
+  KW  - medical staff confidentiality
+  KW  - medical staff privacy
+  KW  - monitoring data aggregation
+  KW  - monitoring data normalization
+  KW  - patient age
+  KW  - patient body region
+  KW  - patient confidentiality
+  KW  - patient dose
+  KW  - patient privacy
+  KW  - patient size
+  KW  - productivity auditing
+  KW  - productivity indicators
+  KW  - protocol procedure quality
+  KW  - protocols
+  KW  - quality metric analysis
+  KW  - radiation exposure situation planning
+  KW  - software tool
+  KW  - Computed tomography
+  KW  - DICOM
+  KW  - Measurement
+  KW  - Monitoring
+  KW  - Picture archiving and communication systems
+  KW  - Productivity
+  KW  - DICOM
+  KW  - Medical Imaging
+  KW  - Monitoring
+  KW  - PACS
+  KW  - Quality of Service
+  DO  - 10.1109/MeMeA.2014.6860112
+  JO  - 2014 IEEE International Symposium on Medical Measurements and Applications (MeMeA)
+  IS  - 
+  SN  - 
+  VO  - 
+  VL  - 
+  JA  - 2014 IEEE International Symposium on Medical Measurements and Applications (MeMeA)
+  Y1  - 11-12 June 2014
+  ER  -

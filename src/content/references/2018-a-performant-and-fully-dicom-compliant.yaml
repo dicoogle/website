@@ -1,0 +1,38 @@
+title: A performant and fully DICOM compliant Web PACS for Digital Pathology
+authors:
+  - T. Godinho
+  - R. Lebre
+  - L. Bastião
+  - C. Costa
+venue: International Journal of Computer Assisted Radiology and Surgery volume 13 (Supp1)
+year: 2018
+category: conference
+link: https://link.springer.com/article/10.1007%2Fs11548-018-1766-y
+bibtex: |
+  @Article{ref1,
+  title="CARS 2018---Computer Assisted Radiology and Surgery Proceedings of the 32nd International Congress and Exhibition Berlin, Germany, June 20--23, 2018",
+  journal="International Journal of Computer Assisted Radiology and Surgery",
+  year="2018",
+  month="Jun",
+  day="01",
+  volume="13",
+  number="1",
+  pages="1--273",
+  issn="1861-6429",
+  doi="10.1007/s11548-018-1766-y",
+  url="https://doi.org/10.1007/s11548-018-1766-y"
+  }
+endnote: |
+  %0 Journal Article
+  %T CARS 2018—Computer Assisted Radiology and Surgery Proceedings of the 32nd International Congress and Exhibition Berlin, Germany, June 20–23, 2018
+  %J International Journal of Computer Assisted Radiology and Surgery
+  %D 2018
+  %8 June 01
+  %V 13
+  %N 1
+  %@ 1861-6429
+  %F ref1
+  %9 journal article
+  %R 10.1007/s11548-018-1766-y
+  %U https://doi.org/10.1007/s11548-018-1766-y
+  %P 1-273

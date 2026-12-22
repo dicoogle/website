@@ -1,0 +1,37 @@
+title: Screening Radiation Exposure for Quality Assurance
+authors:
+  - M. Santos
+  - L. Ribeiro
+  - L. Bastião
+  - J. Oliveira
+  - C. Costa
+venue: 25th European Medical Informatics Conference (MIE2014). Istanbul, Turkey
+year: 2014
+category: conference
+link: https://www.ncbi.nlm.nih.gov/pubmed/25160261
+bibtex: |
+  @article{MarquesGodinho2017,
+  author = {{Marques Godinho}, Tiago and Lebre, Rui and Silva, Lu{\'{i}}s Basti{\~{a}}o and Costa, Carlos},
+  doi = {https://doi.org/10.1016/j.jbi.2017.06.009},
+  issn = {1532-0464},
+  journal = {Journal of Biomedical Informatics},
+  keywords = {DICOM,PACS,Pathology,Viewer,Web,Whole-slide imaging},
+  pages = {190--197},
+  title = {{An efficient architecture to support digital pathology in standard medical imaging repositories}},
+  url = {http://www.sciencedirect.com/science/article/pii/S1532046417301326},
+  volume = {71},
+  year = {2017}
+  }
+endnote: |
+  %0 Journal Article
+  %T Screening radiation exposure for quality assurance.
+  %A Bastião, LA Silva
+  %A Ribeiro, LS
+  %A Santos, M
+  %A Costa, C
+  %A Oliveira, JL
+  %J Studies in health technology and informatics
+  %V 205
+  %P 622-626
+  %@ 0926-9630
+  %D 2014

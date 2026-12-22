@@ -1,0 +1,47 @@
+title: Anatomy of an Extensible Open Source PACS
+authors:
+  - T. Godinho
+  - L. Bastião
+  - F. Valente
+  - C. Costa
+venue: Journal of Digital Imaging
+year: 2015
+category: journal
+link: https://link.springer.com/article/10.1007/s10278-015-9834-0
+bibtex: |
+  @Article{Valente2016,
+  author="Valente, Frederico
+  and Silva, Lu{\'i}s A. Basti{\~a}o
+  and Godinho, Tiago Marques
+  and Costa, Carlos",
+  title="Anatomy of an Extensible Open Source PACS",
+  journal="Journal of Digital Imaging",
+  year="2016",
+  month="Jun",
+  day="01",
+  volume="29",
+  number="3",
+  pages="284--296",
+  issn="1618-727X",
+  doi="10.1007/s10278-015-9834-0",
+  url="https://doi.org/10.1007/s10278-015-9834-0"
+  }
+endnote: |
+  TY  - JOUR
+  AU  - Valente, Frederico
+  AU  - Silva, Luís A. Bastião
+  AU  - Godinho, Tiago Marques
+  AU  - Costa, Carlos
+  PY  - 2016
+  DA  - 2016/06/01
+  TI  - Anatomy of an Extensible Open Source PACS
+  JO  - Journal of Digital Imaging
+  SP  - 284
+  EP  - 296
+  VL  - 29
+  IS  - 3
+  SN  - 1618-727X
+  UR  - https://doi.org/10.1007/s10278-015-9834-0
+  DO  - 10.1007/s10278-015-9834-0
+  ID  - Valente2016
+  ER  -

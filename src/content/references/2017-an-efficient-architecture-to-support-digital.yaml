@@ -1,0 +1,46 @@
+title: An efficient architecture to support digital pathology in standard medical imaging repositories
+authors:
+  - T. Godinho
+  - R. Lebre
+  - L. Bastião
+  - C. Costa
+venue: Journal of Biomedical Informatics
+year: 2017
+category: journal
+link: http://www.sciencedirect.com/science/article/pii/S1532046417301326
+bibtex: |
+  @article{MARQUESGODINHO2017190,
+  title = "An efficient architecture to support digital pathology in standard medical imaging repositories",
+  journal = "Journal of Biomedical Informatics",
+  volume = "71",
+  pages = "190 - 197",
+  year = "2017",
+  issn = "1532-0464",
+  doi = "https://doi.org/10.1016/j.jbi.2017.06.009",
+  url = "http://www.sciencedirect.com/science/article/pii/S1532046417301326",
+  author = "Tiago Marques Godinho and Rui Lebre and Luís Bastião Silva and Carlos Costa",
+  keywords = "Whole-slide imaging, DICOM, PACS, Pathology, Web, Viewer"
+  }
+endnote: |
+  TY  - JOUR
+  T1  - An efficient architecture to support digital pathology in standard medical imaging repositories
+  AU  - Marques Godinho, Tiago
+  AU  - Lebre, Rui
+  AU  - Silva, Luís Bastião
+  AU  - Costa, Carlos
+  JO  - Journal of Biomedical Informatics
+  VL  - 71
+  SP  - 190
+  EP  - 197
+  PY  - 2017
+  DA  - 2017/07/01/
+  SN  - 1532-0464
+  DO  - https://doi.org/10.1016/j.jbi.2017.06.009
+  UR  - http://www.sciencedirect.com/science/article/pii/S1532046417301326
+  KW  - Whole-slide imaging
+  KW  - DICOM
+  KW  - PACS
+  KW  - Pathology
+  KW  - Web
+  KW  - Viewer
+  ER  -

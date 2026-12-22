@@ -1,0 +1,184 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links, contact } from '../data/site';
+---
+
+<Layout title="About" description="Dicoogle is developed by the UA.PT Bioinformatics research group at the University of Aveiro, in partnership with BMD Software.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About us</span>
+      <h1>The people behind Dicoogle</h1>
+      <p>Dicoogle is developed by the UA.PT Bioinformatics research group at the University of Aveiro, with BMD Software as industry partner.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <article class="card org">
+        <img src="/images/partners/logo_bioinformatics.png" alt="UA.PT Bioinformatics" class="org-logo" />
+        <span class="eyebrow">Who we are</span>
+        <h2>UA.PT Bioinformatics</h2>
+        <p>
+          UA.PT Bioinformatics is a research group, funded mainly by several National and European projects, that joins
+          several researchers from multiple areas.
+        </p>
+        <p>
+          The group goal is to study algorithmic questions and computational solutions inspired by and related to
+          biological and biomedical problems. There is also interest on medical informatics, in design, develop and deploy
+          software tools to improve directly the people's well being related to healthcare.
+        </p>
+        <a class="link-arrow" href={links.bioinformatics} rel="noopener">View details</a>
+      </article>
+
+      <article class="card org">
+        <img src="/images/partners/logo_bmd.svg" alt="BMD Software" class="org-logo" />
+        <span class="eyebrow">Partners</span>
+        <h2>BMD Software</h2>
+        <p>
+          <a href="https://www.bmd-software.com/company/" rel="noopener">BMD Software</a> is an SME targeted to the
+          development of novel biomedical software solutions.
+        </p>
+        <p>
+          BMD's main mission is to develop innovative software solutions for healthcare. Its main field of expertise is
+          related to medical imaging networks (PACS) and its engineering research team is highly complementary, with a
+          strong background in software engineering, distributed web applications, and biomedical informatics tools.
+        </p>
+        <p>One of BMD's main business areas is medical imaging mainly for archive, distribution and visualization.</p>
+        <a class="link-arrow" href={links.bmd} rel="noopener">View more</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Contact us</span>
+        <h2>Get in touch</h2>
+        <p class="muted">You can contact us with your questions by email, phone or post:</p>
+
+        <ul class="contact-list">
+          <li>
+            <span class="ci" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <address>
+              {contact.institution}<br />
+              {contact.street}<br />
+              {contact.city}
+            </address>
+          </li>
+          <li>
+            <span class="ci" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+          </li>
+          <li>
+            <span class="ci" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </li>
+        </ul>
+
+        <a class="btn btn-primary" href={`mailto:${contact.email}?subject=Dicoogle`}>Send us an email</a>
+      </div>
+
+      <div class="card hq">
+        <iframe
+          src={contact.map}
+          title="Map: IEETA, University of Aveiro"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <div class="hq-body">
+          <h3>UA.PT Bioinformatics Headquarters</h3>
+          <p>
+            We are placed at IEETA - Institute of Electronics and Informatics Engineering of Aveiro, a Computer Science and
+            Engineering / Electronics and Electrical Engineering research unit, on the University of Aveiro campus.
+          </p>
+          <a class="link-arrow" href={links.ieeta} rel="noopener">View more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .org {
+    display: flex;
+    flex-direction: column;
+  }
+  .org-logo {
+    height: 52px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    object-position: left;
+    margin-bottom: 1.5rem;
+  }
+  .org h2 {
+    font-size: 1.6rem;
+  }
+  .org .link-arrow {
+    margin-top: auto;
+  }
+  .muted {
+    color: var(--ink-2);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .contact-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .contact-list address {
+    font-style: normal;
+    color: var(--ink-2);
+  }
+  .contact-list a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ci {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--brand-light);
+    color: var(--brand);
+    display: grid;
+    place-items: center;
+    margin-top: -0.35rem;
+  }
+  .hq {
+    padding: 0;
+    overflow: hidden;
+  }
+  .hq iframe {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border: 0;
+  }
+  .hq-body {
+    padding: 1.75rem 2rem 2rem;
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

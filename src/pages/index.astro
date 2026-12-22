@@ -1,0 +1,374 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links } from '../data/site';
+import { getReleases } from '../data/releases';
+
+const [latest] = await getReleases();
+
+const slides = [
+  { src: '/images/screens/01.png', alt: 'Open source PACS archive: PACS archive supporting advanced indexing systems and DICOM data mining.' },
+  { src: '/images/screens/02.png', alt: "Modular development with a plugin-based architecture: develop plugins separately to extend the archive's base functionalities and add new features." },
+  { src: '/images/screens/03.png', alt: 'DICOM services readily available: built-in Query-Retrieve and Storage services in compliance with the DICOM standard. DICOM web services WADO-RS, QIDO-RS and STOW-RS available as plugins.' },
+  { src: '/images/screens/04.png', alt: 'Extendable REST API: the plugin architecture allows the development of new REST APIs.' },
+  { src: '/images/screens/05.png', alt: 'Learn to use Dicoogle with Learning Pack: official learning resources for students and researchers.' },
+];
+
+const applications = [
+  {
+    title: 'Research',
+    icon: '/images/apps/research.png',
+    text: "With a big list of scientific articles published related to it, Dicoogle's place as a research aid tool is well-established. After the development of Dicoogle by UA.PT Bioinformatics research group, this resource was successfully used as the basis for several other research projects.",
+    link: { href: '/references', label: 'See publications' },
+  },
+  {
+    title: 'Teaching',
+    icon: '/images/apps/teaching.png',
+    text: 'Dicoogle is the PACS platform of choice to teach Medical Imaging and Computer Science students in University of Aveiro. These MSc students are encouraged to develop small projects that are based on this PACS archive, providing knowledge to community and improvements to Dicoogle.',
+    link: { href: links.learningPack, label: 'Learning Pack' },
+  },
+  {
+    title: 'Professional',
+    icon: '/images/apps/professional.png',
+    text: 'Dicoogle is used as the core framework in some commercially available platforms in medical imaging. A good example of such use is BMD Software.',
+    link: { href: links.bmd, label: 'BMD Software' },
+  },
+];
+
+const features = [
+  { title: 'Expandable', icon: 'expand', items: ['Plugin based architecture', 'SDK ready to boost new features development'] },
+  { title: 'Scalable', icon: 'scale', items: ['Tested with over 25 millions of indexed DICOM objects', 'Simple installation and deployment', 'Optimized for big data paradigms'] },
+  { title: 'DICOM Services', icon: 'service_api', items: ['Storage', 'Query/Retrieve', 'DICOMWeb', 'Extensible with additional plugins and modules'] },
+  { title: 'Indexing/Query Engine', icon: 'indexing', items: ['Enable DICOM study retrieval and knowledge extraction with pluggable query providers', 'Support for complex query/retrieval solutions, such as free text, range based queries over meta-data, and query-by-example'] },
+  { title: 'Web User Interface', icon: 'user_interface', items: ['Web Application compatible with modern browsers', 'Web Services with an open API for programmatic control'] },
+  { title: 'Open-source', icon: 'opensource', items: ['Platform Independent (Windows, Linux, Mac)', 'Free and proprietary plugins are available', 'License: GPL v3'] },
+];
+
+const stats = [
+  { value: '25M+', label: 'indexed DICOM objects tested' },
+  { value: `v${latest.tag}`, label: 'latest release' },
+  { value: 'GPL v3', label: 'open-source license' },
+  { value: 'Win · Linux · Mac', label: 'platform independent' },
+];
+---
+
+<Layout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Open-source PACS</span>
+        <h1>The extensible PACS archive for medical imaging</h1>
+        <p class="lead">
+          Dicoogle is an open source Picture Archiving and Communications System (PACS) archive. Its modular architecture
+          allows the quick development of new functionalities, due the availability of a Software Development Kit (SDK).
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/downloads">Download v{latest.tag}</a>
+          <a class="btn btn-outline" href={links.github} rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Dicoogle highlights">
+        <div class="carousel-track">
+          {
+            slides.map((s, i) => (
+              <img
+                src={s.src}
+                alt={s.alt}
+                width="1304"
+                height="638"
+                class:list={['slide', { active: i === 0 }]}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                aria-hidden={i === 0 ? undefined : 'true'}
+              />
+            ))
+          }
+        </div>
+        <div class="carousel-dots" role="tablist">
+          {slides.map((_, i) => <button role="tab" aria-label={`Slide ${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} data-i={i} />)}
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="stats">
+        {
+          stats.map((s) => (
+            <div>
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="applications">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Applications</span>
+        <h2>Built for research, teaching and production</h2>
+        <p>From the lab to the classroom to commercial medical imaging platforms.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          applications.map((a) => (
+            <article class="card app-card">
+              <div class="icon-badge icon-badge-lg">
+                <img src={a.icon} alt="" width="40" height="40" />
+              </div>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+              <a class="link-arrow" href={a.link.href}>{a.link.label}</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything a modern PACS archive needs</h2>
+        <p>Standard DICOM services, a powerful indexing engine and a plugin SDK, all open source.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          features.map((f) => (
+            <article class="card">
+              <div class="icon-badge">
+                <img src={`/images/features/${f.icon}.svg`} alt="" />
+              </div>
+              <h3>{f.title}</h3>
+              <ul class="check-list">
+                {f.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="eyebrow eyebrow-light">Resources</span>
+          <h2>Free and open source</h2>
+          <p>
+            Dicoogle is a free and open source software. The code is available and you can freely contribute to its
+            development. Dicoogle source code is under <a href={links.gpl} rel="noopener">GNU General Public License v3.0</a>.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="/downloads">Download</a>
+          <a class="btn btn-ghost-light" href="/documentation">Documentation</a>
+          <a class="btn btn-ghost-light" href={links.github} rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost-light" href="/references">References</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(1200px 500px at 85% -10%, var(--brand-soft), transparent 60%),
+      linear-gradient(180deg, var(--brand-light), #fff);
+    padding: clamp(3rem, 7vw, 5.5rem) 0 3rem;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--ink-2);
+    margin-bottom: 2rem;
+  }
+  .carousel {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgb(255 255 255 / 0.8);
+    background: #cbe0f3;
+  }
+  .carousel-track {
+    position: relative;
+    aspect-ratio: 1304 / 638;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .slide.active {
+    opacity: 1;
+  }
+  .carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .carousel-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 999px;
+    border: 0;
+    background: rgb(53 98 135 / 0.3);
+    cursor: pointer;
+    transition: width 0.25s, background 0.25s;
+  }
+  .carousel-dots button[aria-selected='true'] {
+    width: 26px;
+    background: var(--brand);
+  }
+
+  .stats {
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .stats > div {
+    padding: 1.4rem 1.5rem;
+    text-align: center;
+  }
+  .stats > div + div {
+    border-left: 1px solid var(--line);
+  }
+  .stats dt {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+  .stats dd {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 0.9rem;
+  }
+
+  .icon-badge-lg {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+  }
+  .icon-badge-lg img {
+    width: 40px;
+    height: 40px;
+  }
+  .app-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-card p {
+    flex: 1;
+  }
+
+  .cta {
+    background:
+      radial-gradient(600px 300px at 100% 0%, rgb(214 182 141 / 0.25), transparent 70%),
+      linear-gradient(135deg, var(--brand), var(--brand-darker));
+    color: rgb(255 255 255 / 0.85);
+    border-radius: calc(var(--radius) * 1.5);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .cta h2 {
+    color: #fff;
+  }
+  .cta p {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .cta a:not(.btn) {
+    color: #fff;
+  }
+  .eyebrow-light {
+    color: var(--accent);
+  }
+  .cta-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .cta-actions .btn {
+    justify-content: center;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .cta {
+      grid-template-columns: 1fr;
+    }
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats > div:nth-child(3) {
+      border-left: 0;
+    }
+    .stats > div:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLImageElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.carousel-dots button')];
+    let i = 0;
+    let timer: number | undefined;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('active', k === i);
+        s.toggleAttribute('aria-hidden', k !== i);
+      });
+      dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => {
+      if (!reduce) timer = window.setInterval(() => show(i + 1), 5000);
+    };
+    const stop = () => window.clearInterval(timer);
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        stop();
+        show(Number(d.dataset.i));
+        start();
+      }),
+    );
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    start();
+  });
+</script>

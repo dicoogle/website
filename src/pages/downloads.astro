@@ -1,0 +1,225 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links } from '../data/site';
+import { getReleases, formatDate } from '../data/releases';
+
+const releases = await getReleases();
+const [latest, ...previous] = releases;
+
+const requirements = [
+  'Windows, Linux or Mac OS',
+  'Java 8',
+  '200 MB System memory',
+  '500 MB of free disk space (for DICOM objects)',
+];
+---
+
+<Layout title="Downloads" description={`Download Dicoogle v${latest.tag}, the open-source PACS archive. Release notes and previous versions.`}>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Download</span>
+      <h1>Get Dicoogle</h1>
+      <p>Free and open source under the GNU GPL v3.0. Binaries are published on GitHub Releases.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container latest-grid">
+      <div class="card latest">
+        <span class="badge">Latest version</span>
+        <h2>Dicoogle v{latest.tag}</h2>
+        <p class="meta">Release date: <time datetime={latest.date}>{formatDate(latest.date)}</time></p>
+        <div class="btn-row">
+          {
+            latest.download && (
+              <a class="btn btn-primary" href={latest.download.url}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
+                Download {latest.download.name}
+              </a>
+            )
+          }
+          <a class="btn btn-outline" href={latest.url} rel="noopener">Release on GitHub</a>
+        </div>
+
+        <h3 class="notes-title">Release notes</h3>
+        <div class="prose" set:html={latest.notesHtml} />
+      </div>
+
+      <aside class="card req">
+        <h3>Recommended requirements</h3>
+        <ul class="check-list">
+          {
+            requirements.map((r) =>
+              r === 'Java 8' ? (
+                <li>
+                  <a href={links.java8} rel="noopener">Java 8</a>
+                </li>
+              ) : (
+                <li>{r}</li>
+              ),
+            )
+          }
+        </ul>
+        <hr />
+        <h3>Source code</h3>
+        <p>Build Dicoogle from source or contribute to its development.</p>
+        <a class="link-arrow" href={links.github} rel="noopener">github.com/dicoogle/dicoogle</a>
+        <hr />
+        <h3>Getting started</h3>
+        <p>New to Dicoogle? The Learning Pack walks you through installation and first steps.</p>
+        <a class="link-arrow" href={links.learningPack} rel="noopener">Open the Learning Pack</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="previous">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Previous versions</span>
+        <h2>Release history</h2>
+        <p>All releases are also available on <a href={links.releases} rel="noopener">GitHub Releases</a>.</p>
+      </div>
+      <div class="history">
+        {
+          previous.map((r) => (
+            <details class="release">
+              <summary>
+                <span class="ver">v{r.tag}</span>
+                <time datetime={r.date}>{formatDate(r.date)}</time>
+                <span class="chev" aria-hidden="true" />
+              </summary>
+              <div class="release-body">
+                <div class="btn-row">
+                  {r.download && (
+                    <a class="btn btn-sm btn-primary" href={r.download.url}>
+                      Download {r.download.name}
+                    </a>
+                  )}
+                  <a class="btn btn-sm btn-ghost" href={r.url} rel="noopener">
+                    View on GitHub
+                  </a>
+                </div>
+                <div class="prose" set:html={r.notesHtml} />
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .latest-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .latest:hover,
+  .req:hover {
+    transform: none;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--brand-light);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .latest h2 {
+    margin-bottom: 0.25rem;
+  }
+  .meta {
+    color: var(--ink-3);
+    margin-bottom: 1.5rem;
+  }
+  .notes-title {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .req {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .req h3 {
+    font-size: 1.05rem;
+  }
+  .req p {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  .req hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1.5rem 0;
+  }
+  .history {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .release {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .release[open] {
+    border-color: var(--brand-soft);
+    box-shadow: var(--shadow);
+  }
+  .release summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+  }
+  .release summary::-webkit-details-marker {
+    display: none;
+  }
+  .ver {
+    font-weight: 750;
+    color: var(--ink);
+    min-width: 5rem;
+  }
+  .release time {
+    color: var(--ink-3);
+    font-size: 0.93rem;
+  }
+  .chev {
+    margin-left: auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--ink-3);
+    border-bottom: 2px solid var(--ink-3);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .release[open] .chev {
+    transform: rotate(-135deg);
+  }
+  .release-body {
+    padding: 0 1.25rem 1.25rem;
+  }
+  .release-body .btn-row {
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 900px) {
+    .latest-grid {
+      grid-template-columns: 1fr;
+    }
+    .req {
+      position: static;
+    }
+  }
+</style>

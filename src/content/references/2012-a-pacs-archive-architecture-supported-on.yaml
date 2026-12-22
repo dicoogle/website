@@ -1,0 +1,46 @@
+title: A PACS archive architecture supported on Cloud services
+authors:
+  - L. Bastião
+  - J. Oliveira
+  - C. Costa
+venue: International Journal of Computer Assisted Radiology and Surgery
+year: 2012
+category: journal
+link: https://link.springer.com/article/10.1007/s11548-011-0625-x
+bibtex: |
+  @Article{Silva2012,
+  author="Silva, Lu{\'i}s A. Basti{\~a}o
+  and Costa, Carlos
+  and Oliveira, Jos{\'e} Luis",
+  title="A PACS archive architecture supported on cloud services",
+  journal="International Journal of Computer Assisted Radiology and Surgery",
+  year="2012",
+  month="May",
+  day="01",
+  volume="7",
+  number="3",
+  pages="349--358",
+  abstract="Diagnostic imaging procedures have continuously increased over the last decade and this trend may continue in coming years, creating a great impact on storage and retrieval capabilities of current PACS. Moreover, many smaller centers do not have financial resources or requirements that justify the acquisition of a traditional infrastructure. Alternative solutions, such as cloud computing, may help address this emerging need.",
+  issn="1861-6429",
+  doi="10.1007/s11548-011-0625-x",
+  url="https://doi.org/10.1007/s11548-011-0625-x"
+  }
+endnote: |
+  TY  - JOUR
+  AU  - Silva, Luís A. Bastião
+  AU  - Costa, Carlos
+  AU  - Oliveira, José Luis
+  PY  - 2012
+  DA  - 2012/05/01
+  TI  - A PACS archive architecture supported on cloud services
+  JO  - International Journal of Computer Assisted Radiology and Surgery
+  SP  - 349
+  EP  - 358
+  VL  - 7
+  IS  - 3
+  AB  - Diagnostic imaging procedures have continuously increased over the last decade and this trend may continue in coming years, creating a great impact on storage and retrieval capabilities of current PACS. Moreover, many smaller centers do not have financial resources or requirements that justify the acquisition of a traditional infrastructure. Alternative solutions, such as cloud computing, may help address this emerging need.
+  SN  - 1861-6429
+  UR  - https://doi.org/10.1007/s11548-011-0625-x
+  DO  - 10.1007/s11548-011-0625-x
+  ID  - Silva2012
+  ER  -

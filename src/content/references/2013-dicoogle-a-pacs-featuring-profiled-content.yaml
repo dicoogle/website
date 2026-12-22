@@ -1,0 +1,47 @@
+title: Dicoogle, a PACS Featuring Profiled Content Based Image Retrieval
+authors:
+  - M. Santos
+  - F. Valente
+  - C. Costa
+venue: PLoS ONE
+year: 2013
+category: journal
+link: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3646026/
+bibtex: |
+  @article{valente2013dicoogle,
+    title={Dicoogle, a PACS featuring profiled content based image retrieval},
+    author={Valente, Frederico and Costa, Carlos and Silva, Augusto},
+    journal={PloS one},
+    volume={8},
+    number={5},
+    pages={e61888},
+    year={2013},
+    publisher={Public Library of Science}
+  }
+endnote: |
+  TY  - JOUR
+  DB  - PMC
+  AU  - Valente, Frederico
+  AU  - Costa, Carlos
+  AU  - Silva, Augusto
+  ED  - Benos, Panayiotis V
+  T1  - Dicoogle, a Pacs Featuring Profiled Content Based Image Retrieval
+  SN  - 1932-6203
+  Y1  - 2013
+  PY  - 2013/05/06
+  PY  - 2012/11/06/received
+  PY  - 2013/03/18/accepted
+  AB  - Content-based image retrieval (CBIR) has been heralded as a mechanism to cope with the increasingly larger volumes of information present in medical imaging repositories. However, generic, extensible CBIR frameworks that work natively with Picture Archive and Communication Systems (PACS) are scarce. In this article we propose a methodology for parametric CBIR based on similarity profiles. The architecture and implementation of a profiled CBIR system, based on query by example, atop Dicoogle, an open-source, full-fletched PACS is also presented and discussed. In this solution, CBIR profiles allow the specification of both a distance function to be applied and the feature set that must be present for that function to operate. The presented framework provides the basis for a CBIR expansion mechanism and the solution developed integrates with DICOM based PACS networks where it provides CBIR functionality in a seamless manner. 
+  SP  - e61888
+  VL  - 8
+  IS  - 5
+  U1  - PONE-D-12-34325[PII]
+  DO  - 10.1371/journal.pone.0061888
+  AN  - PMC3646026
+  UR  - http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3646026/
+  U1  - 23671578[pmid]
+  J1  - PLoS One
+  JF  - PLoS ONE
+  PB  - Public Library of Science
+  CY  - San Francisco, USA
+  ER  -

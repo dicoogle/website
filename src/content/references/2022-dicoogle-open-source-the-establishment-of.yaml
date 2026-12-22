@@ -1,0 +1,37 @@
+title: "Dicoogle Open Source: The Establishment of a New Paradigm in Medical Imaging"
+authors:
+  - R. Lebre
+  - E. Pinho
+  - R. Jesus
+  - L. Bastião
+  - C. Costa
+venue: Journal of Medical Systems
+year: 2022
+category: journal
+link: https://link.springer.com/article/10.1007/s10916-022-01867-3
+bibtex: |
+  @article{lebre2022dicoogle,
+    title={Dicoogle Open Source: The Establishment of a New Paradigm in Medical Imaging},
+    author={Lebre, Rui and Pinho, Eduardo and Jesus, Rui and Basti{\~a}o, Lu{\'\i}s and Costa, Carlos},
+    journal={Journal of Medical Systems},
+    volume={46},
+    number={11},
+    pages={1--18},
+    year={2022},
+    publisher={Springer}
+  }
+endnote: |
+  %0 Journal Article
+  %T Dicoogle Open Source: The Establishment of a New Paradigm in Medical Imaging
+  %A Lebre, Rui
+  %A Pinho, Eduardo
+  %A Jesus, Rui
+  %A Bastião, Luís
+  %A Costa, Carlos
+  %J Journal of Medical Systems
+  %V 46
+  %N 11
+  %P 1-18
+  %@ 1573-689X
+  %D 2022
+  %I Springer

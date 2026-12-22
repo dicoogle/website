@@ -1,0 +1,223 @@
+[
+ {
+  "tag": "3.6.0",
+  "name": "3.6.0",
+  "date": "2026-05-18T13:39:53Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.6.0",
+  "body": "* Change: All built-in Dicoogle Web services are now behind access control, requiring the user to be logged in and to be an administrator in some cases. Disabling this is not recommended, but it is possible through server setting `web-server.allow-unauthorized`. (#740 @Enet4)\r\n   - New: The sdk platform interface has also been extended to let plugins retrieve information about the user logged in.\r\n* New: A new webapp for Dicoogle is now available at the path `/experimental`. This UI is retrieved from the [dicoogle-next] repository, which is temporarily hosting the code for the next generation of Dicoogle. (#749 @luis-godinho)\r\n* Enhancement: DICOM data storage failures are now detect and reported in the DIMSE storage service (#750 @Enet4)\r\n* Enhancement (webui change): Update dicoogle-client in webapp to v6 (#738 @Enet4)\r\n* Chore: Adjust WebUIPluginManager and WebUIPluginTest for test reliability (#748 @Enet4)\r\n\r\n[dicoogle-next]: https://github.com/dicoogle/dicoogle-next\r\n\r\n**Full Changelog**: https://github.com/dicoogle/dicoogle/compare/3.5.1...3.6.0",
+  "assets": [
+   [
+    "Dicoogle-v3.6.0.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.6.0/Dicoogle-v3.6.0.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.5.1",
+  "name": "3.5.1",
+  "date": "2025-12-03T15:58:19Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.5.1",
+  "body": "- Fix: Fix problems in unindexing servlet and documentation. (#744)\r\n- Enhancement: Offer custom welcome messages at the login page. (#741)\r\n- Enhancement: DICOM storage: save sending and receiving AE titles in FMI of stored objects. (#739)\r\n- Chore: Update role in README.md. (#743)",
+  "assets": [
+   [
+    "Dicoogle_v3.5.1.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.5.1/Dicoogle_v3.5.1.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.5.0",
+  "name": "3.5.0",
+  "date": "2025-08-11T17:33:49Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.5.0",
+  "body": "- New: Introduced machine learning provider interface. (#631, #736)\r\n- Enhancement: Implement hostname property on services. (#720)\r\n- Enhancement: Additional methods for index/unindex operations in Platform Interface. (#701)\r\n- Enhancement: Rename server setting archive/support-wsi to archive/use-iio-registry. (#737)\r\n- Fix: Logout and root page loading dynamics. (#725)\r\n- Chore: Handle login autocomplete warning in DevTools. (#731)\r\n- Chore: Bump pbkdf2 from 3.1.2 to 3.1.3 in /webcore/examples/simple-result. (#726)\r\n- Chore: Bump brace-expansion from 1.1.11 to 1.1.12 in /webcore. (#727)\r\n- Chore: Bump @babel/helpers from 7.19.0 to 7.27.6 in /webcore/examples/simple-result. (#728)",
+  "assets": [
+   [
+    "Dicoogle_v3.5.0.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.5.0/Dicoogle_v3.5.0.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.4.1",
+  "name": "3.4.1",
+  "date": "2025-03-10T15:07:41Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.4.1",
+  "body": "* Fix: Address error when providers are null. (#704)\r\n* Fix: Ensure ControlServices comply with autostart server settings. (#705)\r\n* Fix: Remove dangling /management/plugins/ endpoint. (#709)\r\n* Enhancement: Optimize task memory usage after completion in SDK. (#712)\r\n* Enhancement: Improve task management page. (#702)\r\n* Enhancement: Extend Move SCP response and abort DcmSend associations on C-STORE I/O errors. (#710)\r\n* Enhancement: Tweak the way unindex task starts are logged. (#700)\r\n* Chore: Webapp maintenance (2024). (#690)",
+  "assets": [
+   [
+    "Dicoogle_v3.4.1.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.4.1/Dicoogle_v3.4.1.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.4.0",
+  "name": "3.4.0",
+  "date": "2024-08-28T10:57:41Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.4.0",
+  "body": "* New: Introduced bulk unindexing functionality for IndexerInterface. (#598)\r\n* Enhancement: Added a kill switch for dead plugin sets in the core. (#686) \r\n* Enhancement: Improved logging around indexing tasks. (#691)\r\n* Enhancement: Added robustness to DIMGeneric against BodyPartThickness. (#694) \r\n* Enhancement: Improved StorageInterface by adding a `get` method. (#660)\r\n* Enhancement: Undeprecated StorageInterface#handles in the SDK. (#695)",
+  "assets": [
+   [
+    "Dicoogle_3.4.0.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.4.0/Dicoogle_3.4.0.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.3.6",
+  "name": "",
+  "date": "2024-04-24T09:24:41Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.3.6",
+  "body": "## Changes\r\n\r\n- Fix application of task cleaning hook in `RunningIndexTasks` (#687)\r\n\r\n**Full Changelog**: <https://github.com/bioinformatics-ua/dicoogle/compare/3.3.5...3.3.6>\r\n",
+  "assets": [
+   [
+    "Dicoogle_v3.3.6.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.3.6/Dicoogle_v3.3.6.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.3.5",
+  "name": "3.3.5",
+  "date": "2024-02-28T12:22:58Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.3.5",
+  "body": "- Change DICOM storage stop behavior to soft stop (#684)\r\n\r\n**Full Changelog**: https://github.com/bioinformatics-ua/dicoogle/compare/3.3.4...3.3.5",
+  "assets": [
+   [
+    "Dicoogle_v3.3.5.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.3.5/Dicoogle_v3.3.5.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.3.4",
+  "name": "3.3.4",
+  "date": "2023-12-28T10:09:59Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.3.4",
+  "body": "- New (webui): Pass Web UI Plugin settings to webapp and expose identifiers in study view entries (#680)\r\n- Chore: Update links to use scheme https (#678)\r\n- Chore: Webapp maintenance (#674)",
+  "assets": [
+   [
+    "Dicoogle_v3.3.4.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.3.4/Dicoogle_v3.3.4.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.3.3",
+  "name": "3.3.3",
+  "date": "2023-10-23T16:49:16Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.3.3",
+  "body": "- New: Include submitted query and provider in \"result-selection-ready\" event (#673)\r\n- Enhancement: Remove advanced search UI (#672)\r\n- Chore: Update Maven plugins (#669)\r\n- Chore: Update Bcrypt dependency and password hash service (#670)",
+  "assets": [
+   [
+    "Dicoogle_v3.3.3.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.3.3/Dicoogle_v3.3.3.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.1.0",
+  "name": "3.1.0",
+  "date": "2022-06-24T11:08:30Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.1.0",
+  "body": "- Enhancement: Bring back depth and paging to searchDIM (#509)\r\n- Enhancement: Add Instance Number to search results (#584)\r\n- Enhancement: Add creation time to running tasks (#511)\r\n- Enhancement: Encode text files and server text responses in UTF-8 (#583)\r\n- Enhancement: Change DICOM logging and deprecate XML log (#577)\r\n- Enhancement: Update commons-collections4 to 4.4 (#561)\r\n- Fix: Set key in dicoogle-slot element (#587)\r\n- Chore: Improve CI Java Maven workflow (#588)",
+  "assets": [
+   [
+    "Dicoogle_v3.1.0.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.1.0/Dicoogle_v3.1.0.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.7",
+  "name": "3.0.7",
+  "date": "2022-03-17T17:28:30Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.7",
+  "body": "- Fix: [UI] Prevent default on export modal button click (#568) \r\n- Chore: Update webapp dependencies (#569)       \r\n- Chore: Update contributors in README (#565)",
+  "assets": [
+   [
+    "Dicoogle_v3.0.7.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.7/Dicoogle_v3.0.7.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.6",
+  "name": "3.0.6",
+  "date": "2022-01-14T16:58:54Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.6",
+  "body": "- Fix: categorization of plugins in management page (#554)\r\n- Enhancement: Adjust webapp readme for Dicoogle 3 (#548)\r\n- Chore: Update log4j to 2.17.1 (#556)\r\n- Chore: Drop console.log in webapp js bundle (#551)",
+  "assets": [
+   [
+    "Dicoogle_v3.0.6.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.6/Dicoogle_v3.0.6.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.5",
+  "name": "3.0.5",
+  "date": "2021-12-15T17:17:32Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.5",
+  "body": "- Fix: ExportCSVToFILEServlet query expansion handling (#550)\r\n- Enhancement: Bump log4j-core to 2.16.0 (#546) \r\n- Chore: Update restlet Maven repository URL (#545)\r\n- Chore: Removed unused distribution management endpoints (#547)\r\n",
+  "assets": [
+   [
+    "Dicoogle_v3.0.5.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.5/Dicoogle_v3.0.5.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.4",
+  "name": "3.0.4",
+  "date": "2021-12-06T22:29:33Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.4",
+  "body": "- Fix Queries using the platform for query plugins that implements QueryInterface (#541)\r\n- Fix: Check whether confs dir exists before creating (#538)\r\n- Enhancement: improve web UI manager asset fetching (#540)",
+  "assets": [
+   [
+    "Dicoogle_v3.0.4.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.4/Dicoogle_v3.0.4.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.3",
+  "name": "3.0.3",
+  "date": "2021-11-29T23:31:05Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.3",
+  "body": "- Fix: Make WebUI plugins visible to admin (#497)\r\n- Fix: DICOM storage priority improvement (#468)\r\n- Fix: Added missing SOPClasses UIDs for VLWholeSlideMicroscopyImageStorage, BreastTomosynthesisImageStorage and XRayRadiationDoseSRStorage (#474)\r\n- Fix: Add missing StudyInstanceUID in DIMGeneric JSON output (#507)\r\n- Fix: Async DICOM Storage SCP indexing + independent task pool for queries (#503)\r\n- Fix: Add encrypt-users-file to server settings (#504)\r\n- Fix: Fix zip settings property and remove it from UI (#515)\r\n- Fix: Fix server error on /webui without user session (#517)\r\n- Fix: Consider all properties of move destination in web API (#526)\r\n- Fix: Add missing plugin info properties in /plugins (#529)\r\n- Fix: Replace service status signal implementation (#521)\r\n- Fix: Save move destination properties as XML attributes (#525)\r\n- Fix: Check roles before loading plugins, warn about missing roles (#518)\r\n- Fix: Remove sdk-ext (#493)\r\n- Fix: Fix the image loader when the thumbnail is a larger image (#514)\r\n- Chore: Use HTTPS URLs to Maven repositories (#461)\r\n- Chore: Update important dependencies (dicoogle-client, devdeps) (#523)\r\n- Chore: Server code cleanup (#500)",
+  "assets": [
+   [
+    "Dicoogle_v3.0.3.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.3/Dicoogle_v3.0.3.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.2",
+  "name": "3.0.2",
+  "date": "2021-04-03T22:58:52Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.2",
+  "body": "- Fix: exportToCSV modal on webapp (#450)\r\n- Fix: StackOverflowError and users settings folder issues (#451)\r\n- Enhancement: DICOM services - bring patches from 2.5.X releases to main stream (#453)",
+  "assets": [
+   [
+    "Dicoogle_v3.0.2.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.2/Dicoogle_v3.0.2.zip"
+   ]
+  ]
+ },
+ {
+  "tag": "3.0.1",
+  "name": "3.0.1",
+  "date": "2021-02-08T19:30:17Z",
+  "url": "https://github.com/dicoogle/dicoogle/releases/tag/3.0.1",
+  "body": "* Fix: Webcore plugins was not able to load \r\n* Fix: WebUI Plugins: emit events for result-batch slot plugins\r\n* Enhancement: [UI] small improvements in button UI for search result slot. ",
+  "assets": [
+   [
+    "Dicoogle_v3.0.1.zip",
+    "https://github.com/dicoogle/dicoogle/releases/download/3.0.1/Dicoogle_v3.0.1.zip"
+   ]
+  ]
+ }
+]

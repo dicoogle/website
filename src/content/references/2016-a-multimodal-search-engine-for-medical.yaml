@@ -1,0 +1,47 @@
+title: A Multimodal Search Engine for Medical Imaging Studies
+authors:
+  - T. Godinho
+  - F. Valente
+  - E. Pinho
+  - C. Costa
+venue: Journal of Digital Imaging
+year: 2016
+category: journal
+link: https://link.springer.com/article/10.1007/s10278-016-9903-z
+bibtex: |
+  @Article{Pinho2017,
+  author="Pinho, Eduardo
+  and Godinho, Tiago
+  and Valente, Frederico
+  and Costa, Carlos",
+  title="A Multimodal Search Engine for Medical Imaging Studies",
+  journal="Journal of Digital Imaging",
+  year="2017",
+  month="Feb",
+  volume="30",
+  number="1",
+  pages="39--48",
+  abstract="The use of digital medical imaging systems in healthcare institutions has increased significantly, and the large amounts of data in these systems have led to the conception of powerful support tools: recent studies on content-based image retrieval (CBIR) and multimodal information retrieval in the field hold great potential in decision support, as well as for addressing multiple challenges in healthcare systems, such as computer-aided diagnosis (CAD). However, the subject is still under heavy research, and very few solutions have become part of Picture Archiving and Communication Systems (PACS) in hospitals and clinics. This paper proposes an extensible platform for multimodal medical image retrieval, integrated in an open-source PACS software with profile-based CBIR capabilities. In this article, we detail a technical approach to the problem by describing its main architecture and each sub-component, as well as the available web interfaces and the multimodal query techniques applied. Finally, we assess our implementation of the engine with computational performance benchmarks.",
+  issn="1618-727X",
+  doi="10.1007/s10278-016-9903-z",
+  url="https://doi.org/10.1007/s10278-016-9903-z"
+  }
+endnote: |
+  %0 Journal Article
+  %T A Multimodal Search Engine for Medical Imaging Studies
+  %A Pinho, Eduardo
+  %A Godinho, Tiago
+  %A Valente, Frederico
+  %A Costa, Carlos
+  %J Journal of Digital Imaging
+  %D 2017
+  %8 February 01
+  %V 30
+  %N 1
+  %@ 1618-727X
+  %F Pinho2017
+  %X The use of digital medical imaging systems in healthcare institutions has increased significantly, and the large amounts of data in these systems have led to the conception of powerful support tools: recent studies on content-based image retrieval (CBIR) and multimodal information retrieval in the field hold great potential in decision support, as well as for addressing multiple challenges in healthcare systems, such as computer-aided diagnosis (CAD). However, the subject is still under heavy research, and very few solutions have become part of Picture Archiving and Communication Systems (PACS) in hospitals and clinics. This paper proposes an extensible platform for multimodal medical image retrieval, integrated in an open-source PACS software with profile-based CBIR capabilities. In this article, we detail a technical approach to the problem by describing its main architecture and each sub-component, as well as the available web interfaces and the multimodal query techniques applied. Finally, we assess our implementation of the engine with computational performance benchmarks.
+  %9 journal article
+  %R 10.1007/s10278-016-9903-z
+  %U https://doi.org/10.1007/s10278-016-9903-z
+  %P 39-48

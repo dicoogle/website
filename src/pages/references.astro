@@ -1,0 +1,287 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+type Ref = CollectionEntry<'references'>['data'];
+
+// Newest first; within a year, by file name.
+const refs = (await getCollection('references'))
+  .sort((a, b) => b.data.year - a.data.year || a.id.localeCompare(b.id))
+  .map((e) => e.data);
+
+const categories = [
+  { key: 'all', label: 'All' },
+  { key: 'journal', label: 'Journals' },
+  { key: 'conference', label: 'Conferences' },
+  { key: 'magazine', label: 'Magazine' },
+];
+
+const joinAuthors = (a: string[], last: string) =>
+  a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} ${last} ${a[a.length - 1]}`;
+
+const apa = (r: Ref) => `${joinAuthors(r.authors, '&')} (${r.year}). ${r.title}. ${r.venue}.${r.link ? ` ${r.link}` : ''}`;
+const harvard = (r: Ref) =>
+  `${joinAuthors(r.authors, 'and')} ${r.year}, '${r.title}', ${r.venue}.${r.link ? ` Available at: ${r.link}` : ''}`;
+
+const entries = refs.map((r) => ({
+  ...r,
+  formats: [
+    r.bibtex && { key: 'BibTeX', text: r.bibtex.trim() },
+    r.endnote && { key: 'EndNote', text: r.endnote.trim() },
+    { key: 'Harvard', text: harvard(r) },
+    { key: 'APA', text: apa(r) },
+  ].filter(Boolean) as { key: string; text: string }[],
+}));
+
+const count = (k: string) => (k === 'all' ? entries.length : entries.filter((e) => e.category === k).length);
+---
+
+<Layout title="References" description="Scientific publications about Dicoogle, the open-source PACS archive.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">References</span>
+      <h1>Publications</h1>
+      <p>Scientific articles about Dicoogle and research built on top of it, from 2011 to today.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container refs">
+      <div class="filters" role="toolbar" aria-label="Filter by type">
+        {
+          categories.map((c, i) => (
+            <button class="filter" data-filter={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {c.label}
+              <span class="count">{count(c.key)}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <ol class="ref-list">
+        {
+          entries.map((e) => (
+            <li class="ref" data-category={e.category}>
+              <div class="ref-year">{e.year}</div>
+              <div class="ref-main">
+                <span class="tag">{e.category}</span>
+                <h2>{e.link ? <a href={e.link} rel="noopener">{e.title}</a> : e.title}</h2>
+                <p class="authors">{e.authors.join(', ')}</p>
+                <p class="venue">{e.venue}</p>
+                <details class="cite">
+                  <summary>Cite</summary>
+                  <div class="cite-panel">
+                    <div class="cite-tabs" role="tablist">
+                      {e.formats.map((f, i) => (
+                        <button role="tab" data-fmt={f.key} aria-selected={i === 0 ? 'true' : 'false'}>
+                          {f.key}
+                        </button>
+                      ))}
+                    </div>
+                    {e.formats.map((f, i) => (
+                      <pre data-fmt={f.key} hidden={i !== 0}>{f.text}</pre>
+                    ))}
+                    <button class="btn btn-sm btn-ghost copy">Copy</button>
+                  </div>
+                </details>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .refs {
+    max-width: 920px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .filter {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .filter:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .count {
+    font-size: 0.78rem;
+    background: rgb(0 0 0 / 0.07);
+    border-radius: 999px;
+    padding: 0 0.5rem;
+  }
+  .filter[aria-pressed='true'] .count {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .ref-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ref {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .ref[hidden] {
+    display: none;
+  }
+  .ref-year {
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+  .tag {
+    display: inline-block;
+    text-transform: capitalize;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-light);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  .ref h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+  }
+  .ref h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .ref h2 a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .authors {
+    color: var(--ink-2);
+    margin: 0;
+    font-size: 0.97rem;
+  }
+  .venue {
+    color: var(--ink-3);
+    font-style: italic;
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+  }
+  .cite summary {
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 0.9rem;
+    color: var(--brand);
+    list-style: none;
+  }
+  .cite summary::-webkit-details-marker {
+    display: none;
+  }
+  .cite summary::before {
+    content: '❝ ';
+  }
+  .cite-panel {
+    margin-top: 0.75rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+  }
+  .cite-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .cite-tabs button {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .cite-tabs button[aria-selected='true'] {
+    background: #fff;
+    color: var(--brand);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  .cite pre {
+    margin: 0 0 0.75rem;
+    padding: 0.85rem 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 320px;
+    overflow: auto;
+  }
+  @media (max-width: 640px) {
+    .ref {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLElement>('.ref');
+  filters.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((it) => (it.hidden = f !== 'all' && it.dataset.category !== f));
+    }),
+  );
+
+  document.querySelectorAll<HTMLElement>('.cite-panel').forEach((panel) => {
+    const tabs = panel.querySelectorAll<HTMLButtonElement>('[role=tab]');
+    const pres = panel.querySelectorAll<HTMLPreElement>('pre');
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        pres.forEach((p) => (p.hidden = p.dataset.fmt !== t.dataset.fmt));
+      }),
+    );
+    const copy = panel.querySelector<HTMLButtonElement>('.copy');
+    copy?.addEventListener('click', async () => {
+      const visible = [...pres].find((p) => !p.hidden);
+      if (!visible) return;
+      await navigator.clipboard.writeText(visible.textContent?.trim() ?? '');
+      copy.textContent = 'Copied!';
+      setTimeout(() => (copy.textContent = 'Copy'), 1500);
+    });
+  });
+</script>

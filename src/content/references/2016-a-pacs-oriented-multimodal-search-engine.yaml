@@ -1,0 +1,24 @@
+title: A PACS-oriented Multimodal Search Engine
+authors:
+  - F. Valente
+  - E. Pinho
+  - C. Costa
+venue: 30th Computer Assisted Radiology and Surgery (CARS 2016), Heidelberg, Germany
+year: 2016
+category: journal
+link: https://www.researchgate.net/publication/304525338_A_PACS-oriented_Multimodal_Search_Engine
+bibtex: |
+  @article{pinho2016pacs,
+    title={A PACS-oriented Multimodal Search Engine},
+    author={Pinho, Eduardo},
+    journal={Computer Assisted Radiology and Surgery, Heidelberg, Germany},
+    pages={S12},
+    year={2016}
+  }
+endnote: |
+  %0 Journal Article
+  %T A PACS-oriented Multimodal Search Engine
+  %A Pinho, Eduardo
+  %J Computer Assisted Radiology and Surgery, Heidelberg, Germany
+  %P S12
+  %D 2016

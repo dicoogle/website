@@ -1,0 +1,29 @@
+title: Shared Medical Repositories
+authors:
+  - R. Lebre
+  - L. Bastião
+  - C. Costa
+venue: Studies in Health Technology and Informatics
+year: 2018
+category: conference
+link: http://ebooks.iospress.nl/publication/48824
+bibtex: |
+  @article{lebre2018shared,
+    title={Shared Medical Imaging Repositories.},
+    author={Lebre, R and Basti{\~a}o, L and Costa, C},
+    journal={Studies in health technology and informatics},
+    volume={247},
+    pages={411--415},
+    year={2018}
+  }
+endnote: |
+  %0 Journal Article
+  %T Shared Medical Imaging Repositories.
+  %A Lebre, R
+  %A Bastião, L
+  %A Costa, C
+  %J Studies in health technology and informatics
+  %V 247
+  %P 411-415
+  %@ 0926-9630
+  %D 2018

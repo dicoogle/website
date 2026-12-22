@@ -1,0 +1,55 @@
+title: Dicoogle – an Open Source Peer-to-Peer PACS
+authors:
+  - L. Ribeiro
+  - L. Bastião
+  - J. Oliveira
+  - C. Ferreira
+  - C. Costa
+  - A. Silva
+venue: Journal of Digital Imaging
+year: 2011
+category: journal
+link: https://www.ncbi.nlm.nih.gov/pubmed/20981467
+bibtex: |
+  @Article{Costa2011,
+  author="Costa, Carlos
+  and Ferreira, Carlos
+  and Basti{\~a}o, Lu{\'i}s
+  and Ribeiro, Lu{\'i}s
+  and Silva, Augusto
+  and Oliveira, Jos{\'e} Lu{\'i}s",
+  title="Dicoogle - an Open Source Peer-to-Peer PACS",
+  journal="Journal of Digital Imaging",
+  year="2011",
+  month="Oct",
+  day="01",
+  volume="24",
+  number="5",
+  pages="848--856",
+  abstract="Picture Archiving and Communication Systems (PACS) have been widely deployed in healthcare institutions, and they now constitute a normal commodity for practitioners. However, its installation, maintenance, and utilization are still a burden due to their heavy structures, typically supported by centralized computational solutions. In this paper, we present Dicoogle, a PACS archive supported by a document-based indexing system and by peer-to-peer (P2P) protocols. Replacing the traditional database storage (RDBMS) by a documental organization permits gathering and indexing data from file-based repositories, which allows searching the archive through free text queries. As a direct result of this strategy, more information can be extracted from medical imaging repositories, which clearly increases flexibility when compared with current query and retrieval DICOM services. The inclusion of P2P features allows PACS internetworking without the need for a central management framework. Moreover, Dicoogle is easy to install, manage, and use, and it maintains full interoperability with standard DICOM services.",
+  issn="1618-727X",
+  doi="10.1007/s10278-010-9347-9",
+  url="https://doi.org/10.1007/s10278-010-9347-9"
+  }
+endnote: |
+  TY  - JOUR
+  AU  - Costa, Carlos
+  AU  - Ferreira, Carlos
+  AU  - Bastião, Luís
+  AU  - Ribeiro, Luís
+  AU  - Silva, Augusto
+  AU  - Oliveira, José Luís
+  PY  - 2011
+  DA  - 2011/10/01
+  TI  - Dicoogle - an Open Source Peer-to-Peer PACS
+  JO  - Journal of Digital Imaging
+  SP  - 848
+  EP  - 856
+  VL  - 24
+  IS  - 5
+  AB  - Picture Archiving and Communication Systems (PACS) have been widely deployed in healthcare institutions, and they now constitute a normal commodity for practitioners. However, its installation, maintenance, and utilization are still a burden due to their heavy structures, typically supported by centralized computational solutions. In this paper, we present Dicoogle, a PACS archive supported by a document-based indexing system and by peer-to-peer (P2P) protocols. Replacing the traditional database storage (RDBMS) by a documental organization permits gathering and indexing data from file-based repositories, which allows searching the archive through free text queries. As a direct result of this strategy, more information can be extracted from medical imaging repositories, which clearly increases flexibility when compared with current query and retrieval DICOM services. The inclusion of P2P features allows PACS internetworking without the need for a central management framework. Moreover, Dicoogle is easy to install, manage, and use, and it maintains full interoperability with standard DICOM services.
+  SN  - 1618-727X
+  UR  - https://doi.org/10.1007/s10278-010-9347-9
+  DO  - 10.1007/s10278-010-9347-9
+  ID  - Costa2011
+  ER  -

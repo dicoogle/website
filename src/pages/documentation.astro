@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links } from '../data/site';
+
+const docs = [
+  {
+    title: 'Learning Pack',
+    icon: '/images/docs/learning_pack.png',
+    href: links.learningPack,
+    text: 'Throughout these pages, you can find a guide prepared for any kind of user, from regular user to developer. Guides about Getting started, Building, Developing and Debugging Dicoogle are deeply explained with examples and snippets.',
+  },
+  {
+    title: 'Javadoc',
+    icon: '/images/docs/javadoc.png',
+    href: links.javadoc,
+    text: 'In this section, there are listed Javadoc documentation for multiple versions of Dicoogle. On the top right corner, you may select the version that better fits you. Here you can find the programatic API of Dicoogle, Dicoogle SDK and more.',
+  },
+  {
+    title: 'Web API',
+    icon: '/images/docs/webapi.png',
+    href: links.webApi,
+    text: 'In this section, there are listed multiple instances of Web API services for Dicoogle. The services listed do not require any plugin to work and the ones that need previous authentication are marked. On the top right corner, you may select the version that better fits you.',
+  },
+];
+---
+
+<Layout title="Documentation" description="Dicoogle documentation: the Learning Pack, Javadoc for the Dicoogle SDK, and the Web API reference.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Documentation</span>
+      <h1>Learn, build and extend Dicoogle</h1>
+      <p>Guides for users and developers, the Java SDK reference and the Web API reference.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {
+        docs.map((d) => (
+          <a class="card doc-card" href={d.href} rel="noopener">
+            <img src={d.icon} alt="" width="64" height="64" />
+            <h2>{d.title}</h2>
+            <p>{d.text}</p>
+            <span class="link-arrow">View more</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container more">
+      <div>
+        <h2>Looking for the source code?</h2>
+        <p>Browse the code, open issues and contribute on GitHub.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={links.github} rel="noopener">View on GitHub</a>
+        <a class="btn btn-outline" href={links.apiDocs} rel="noopener">API documentation hub</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .doc-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  .doc-card img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.25rem;
+  }
+  .doc-card h2 {
+    font-size: 1.35rem;
+  }
+  .doc-card p {
+    flex: 1;
+  }
+  .doc-card .link-arrow {
+    color: var(--brand);
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .more h2 {
+    font-size: 1.6rem;
+  }
+  .more p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+</style>

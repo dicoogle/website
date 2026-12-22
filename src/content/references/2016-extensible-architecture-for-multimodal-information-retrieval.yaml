@@ -1,0 +1,66 @@
+title: Extensible Architecture for Multimodal Information Retrieval in Medical Imaging Archives
+authors:
+  - E. Pinho
+  - C. Costa
+venue: 12th International Conference on Signal-Image Technology & Internet-Based Systems (SITIS), Naples, Italy
+year: 2016
+category: conference
+link: http://ieeexplore.ieee.org/document/7907485/
+bibtex: |
+  @INPROCEEDINGS{7907485, 
+  author={E. Pinho and C. Costa}, 
+  booktitle={2016 12th International Conference on Signal-Image Technology Internet-Based Systems (SITIS)}, 
+  title={Extensible Architecture for Multimodal Information Retrieval in Medical Imaging Archives}, 
+  year={2016}, 
+  volume={}, 
+  number={}, 
+  pages={316-322}, 
+  keywords={content-based retrieval;hospitals;image classification;image retrieval;information retrieval;medical image processing;public domain software;automatic medical image classification;content-based image retrieval;digital imaging;extensible architecture;extensible open-source medical imaging archive software;health facilities;hospitals;image queries;medical image retrieval;medical imaging archives;medical imaging data;medical information retrieval;multimodal information retrieval;text queries;DICOM;Image retrieval;Information retrieval;Medical diagnostic imaging;Picture archiving and communication systems;Visualization;content-based image retrieval;distributed systems;medical imaging;multimodal information retrieval}, 
+  doi={10.1109/SITIS.2016.58}, 
+  ISSN={}, 
+  month={Nov},}
+endnote: |
+  TY  - CONF
+  TI  - Extensible Architecture for Multimodal Information Retrieval in Medical Imaging Archives
+  T2  - 2016 12th International Conference on Signal-Image Technology & Internet-Based Systems (SITIS)
+  SP  - 316
+  EP  - 322
+  AU  - E. Pinho
+  AU  - C. Costa
+  PY  - 2016
+  KW  - content-based retrieval
+  KW  - hospitals
+  KW  - image classification
+  KW  - image retrieval
+  KW  - information retrieval
+  KW  - medical image processing
+  KW  - public domain software
+  KW  - automatic medical image classification
+  KW  - content-based image retrieval
+  KW  - digital imaging
+  KW  - extensible architecture
+  KW  - extensible open-source medical imaging archive software
+  KW  - health facilities
+  KW  - hospitals
+  KW  - image queries
+  KW  - medical image retrieval
+  KW  - medical imaging archives
+  KW  - medical imaging data
+  KW  - medical information retrieval
+  KW  - multimodal information retrieval
+  KW  - text queries
+  KW  - DICOM
+  KW  - Image retrieval
+  KW  - Information retrieval
+  KW  - Medical diagnostic imaging
+  KW  - Picture archiving and communication systems
+  KW  - Visualization
+  KW  - content-based image retrieval
+  KW  - distributed systems
+  KW  - medical imaging
+  KW  - multimodal information retrieval
+  DO  - 10.1109/SITIS.2016.58
+  JO  - 2016 12th International Conference on Signal-Image Technology & Internet-Based Systems (SITIS)
+  JA  - 2016 12th International Conference on Signal-Image Technology & Internet-Based Systems (SITIS)
+  Y1  - Nov. 28 2016-Dec. 1 2016
+  ER  -
