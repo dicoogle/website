@@ -7,6 +7,8 @@ export interface Release {
   url: string;
   notesHtml: string;
   download: { name: string; url: string } | null;
+  /** Total downloads of this release's assets on GitHub; undefined when using the snapshot. */
+  downloads?: number;
 }
 
 interface RawRelease {
@@ -15,6 +17,7 @@ interface RawRelease {
   url: string;
   body: string | null;
   assets: [string, string][];
+  downloads?: number;
 }
 
 /**
@@ -40,6 +43,7 @@ async function loadRaw(): Promise<RawRelease[]> {
         url: r.html_url,
         body: r.body,
         assets: r.assets.map((a: any) => [a.name, a.browser_download_url]),
+        downloads: r.assets.reduce((n: number, a: any) => n + (a.download_count ?? 0), 0),
       }));
     if (list.length) return list;
     throw new Error('no releases');
@@ -61,6 +65,7 @@ export function getReleases(): Promise<Release[]> {
         url: r.url,
         notesHtml: marked.parse(r.body ?? '', { async: false }) as string,
         download: zip ? { name: zip[0], url: zip[1] } : null,
+        downloads: r.downloads,
       };
     }),
   );

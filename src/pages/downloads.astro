@@ -72,7 +72,47 @@ const requirements = [
     </div>
   </section>
 
-  <section class="section section-alt" id="previous">
+  <section class="section section-alt" id="quick-start">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Quick start</span>
+        <h2>Running in a few minutes</h2>
+        <p>The release archive includes the Dicoogle server, the Lucene index/query and file storage plugins, and launch scripts.</p>
+      </div>
+      <ol class="steps">
+        <li class="card step">
+          <h3>Install Java</h3>
+          <p>Java 8 is recommended; Java 11 is also supported.</p>
+          <a class="link-arrow" href={links.java8} rel="noopener">Get Java 8</a>
+        </li>
+        <li class="card step">
+          <h3>Download and extract</h3>
+          <p>
+            Download {latest.download ? <a href={latest.download.url}>{latest.download.name}</a> : 'the latest release'} and extract it.
+            If it contains another <code>.zip</code>, extract that too.
+          </p>
+        </li>
+        <li class="card step">
+          <h3>Start the server</h3>
+          <p>Linux / macOS:</p>
+          <div class="code"><code>cd Dicoogle_v{latest.tag} && ./DicoogleServer.sh</code><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div>
+          <p>Windows: run <code>DicoogleServer.bat</code>. Or on any system:</p>
+          <div class="code"><code>java -jar dicoogle.jar -s</code><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div>
+        </li>
+        <li class="card step">
+          <h3>Open the web app</h3>
+          <p>Go to <a href="http://localhost:8080" rel="noopener">http://localhost:8080</a> and sign in with <code>dicoogle</code> / <code>dicoogle</code>.</p>
+          <p class="warn">Change the default password before using Dicoogle with real data.</p>
+        </li>
+      </ol>
+      <p class="next">
+        Next steps: indexing your first DICOM files, configuring plugins and storage, in the{' '}
+        <a href={`${links.learningPack}docs/setup/`} rel="noopener">Learning Pack</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="previous">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Previous versions</span>
@@ -160,6 +200,98 @@ const requirements = [
     border-top: 1px solid var(--line);
     margin: 1.5rem 0;
   }
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.25rem;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  .step {
+    counter-increment: step;
+    position: relative;
+    padding-top: 3.75rem;
+  }
+  .step::before {
+    content: counter(step);
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 750;
+    display: grid;
+    place-items: center;
+  }
+  .step:hover {
+    transform: none;
+  }
+  .step h3 {
+    font-size: 1.08rem;
+  }
+  .step p {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+  .step code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    padding: 0.08em 0.35em;
+    border-radius: 5px;
+  }
+  .code {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--brand-darker);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.55rem 0.55rem 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  .code code {
+    flex: 1;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #e8f0f7;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .copy-code {
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: #fff;
+    background: rgb(255 255 255 / 0.12);
+    border: 0;
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+  }
+  .copy-code:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .warn {
+    color: #8a5a00 !important;
+    background: #fff6e0;
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+  }
+  .next {
+    text-align: center;
+    color: var(--ink-2);
+    margin: 2rem 0 0;
+  }
   .history {
     max-width: 860px;
     margin: 0 auto;
@@ -223,3 +355,14 @@ const requirements = [
     }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-code').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const code = btn.parentElement?.querySelector('code')?.textContent ?? '';
+      await navigator.clipboard.writeText(code.trim());
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy'), 1500);
+    }),
+  );
+</script>

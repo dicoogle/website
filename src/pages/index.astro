@@ -3,8 +3,11 @@ import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import { links } from '../data/site';
 import { getReleases } from '../data/releases';
+import { getRepoStats, compact } from '../data/github';
+import CiteDicoogle from '../components/CiteDicoogle.astro';
 
 const [latest] = await getReleases();
+const gh = await getRepoStats();
 
 const slides = [
   { src: '/images/screens/01.png', alt: 'Open source PACS archive: PACS archive supporting advanced indexing systems and DICOM data mining.' },
@@ -44,15 +47,37 @@ const features = [
   { title: 'Open-source', icon: 'opensource', items: ['Platform Independent (Windows, Linux, Mac)', 'Free and proprietary plugins are available', 'License: GPL v3'] },
 ];
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Dicoogle',
+  description:
+    'Dicoogle is an open source Picture Archiving and Communications System (PACS) archive with a modular, plugin-based architecture.',
+  url: Astro.site ? new URL(url('/'), Astro.site).href : undefined,
+  applicationCategory: 'HealthApplication',
+  applicationSubCategory: 'PACS',
+  operatingSystem: 'Windows, Linux, macOS',
+  softwareVersion: latest.tag,
+  datePublished: latest.date.slice(0, 10),
+  downloadUrl: latest.download?.url,
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+  codeRepository: links.github,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  author: { '@type': 'Organization', name: 'UA.PT Bioinformatics', url: links.bioinformatics },
+  citation: 'https://doi.org/10.1007/s10916-022-01867-3',
+};
+
+// Refreshed from GitHub on every build (see src/data/github.ts).
 const stats = [
   { value: '25M+', label: 'indexed DICOM objects tested' },
-  { value: `v${latest.tag}`, label: 'latest release' },
-  { value: 'GPL v3', label: 'open-source license' },
-  { value: 'Win · Linux · Mac', label: 'platform independent' },
+  { value: compact(gh.stars), label: 'stars on GitHub', href: links.github },
+  { value: compact(gh.downloads), label: 'downloads from GitHub', href: '/downloads' },
+  { value: String(gh.contributors), label: 'contributors', href: `${links.github}/graphs/contributors` },
 ];
 ---
 
-<Layout>
+<Layout jsonLd={jsonLd}>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -95,7 +120,7 @@ const stats = [
         {
           stats.map((s) => (
             <div>
-              <dt>{s.value}</dt>
+              <dt>{s.href ? <a href={url(s.href)}>{s.value}</a> : s.value}</dt>
               <dd>{s.label}</dd>
             </div>
           ))
@@ -150,6 +175,12 @@ const stats = [
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class="section section-cite" id="cite">
+    <div class="container">
+      <CiteDicoogle />
     </div>
   </section>
 
@@ -262,6 +293,16 @@ const stats = [
     font-weight: 800;
     color: var(--brand);
     letter-spacing: -0.02em;
+  }
+  .stats dt a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .stats dt a:hover {
+    text-decoration: underline;
+  }
+  .section-cite {
+    padding-bottom: 0;
   }
   .stats dd {
     margin: 0;

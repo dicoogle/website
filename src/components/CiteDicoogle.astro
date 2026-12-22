@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+import CitePanel from './CitePanel.astro';
+import { citationFormats } from '../lib/citations';
+
+/** The publication we ask people to cite when they use Dicoogle (also the first one in the project README). */
+const RECOMMENDED = '2022-dicoogle-open-source-the-establishment-of';
+
+const entry = await getEntry('references', RECOMMENDED);
+if (!entry) throw new Error(`Recommended citation "${RECOMMENDED}" not found in src/content/references/`);
+const ref = entry.data;
+---
+
+<div class="cite-box">
+  <div class="cite-intro">
+    <span class="eyebrow">How to cite</span>
+    <h2>Using Dicoogle in your research?</h2>
+    <p>Please cite:</p>
+    <blockquote>
+      {`${ref.authors.join(', ')} (${ref.year}). `}
+      {ref.link ? <a href={ref.link} rel="noopener">{ref.title}</a> : ref.title}
+      {'. '}<em>{ref.venue}</em>.
+    </blockquote>
+  </div>
+  <CitePanel formats={citationFormats(ref, ['BibTeX', 'APA', 'Harvard', 'EndNote'])} />
+</div>
+
+<style>
+  .cite-box {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) * 1.25);
+    box-shadow: var(--shadow);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  }
+  p {
+    color: var(--ink-2);
+    margin-bottom: 0.5rem;
+  }
+  blockquote {
+    margin: 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid var(--accent);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  blockquote a {
+    font-weight: 650;
+  }
+  @media (max-width: 860px) {
+    .cite-box {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

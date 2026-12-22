@@ -74,3 +74,8 @@ The site is static: content changes go live when the site is rebuilt. The deploy
   Harvard and APA citations are generated automatically. A missing or invalid field fails the build with a
   message naming the file, so a broken entry can't be deployed.
 - **Contact details / links:** edit `src/data/site.ts`.
+- **Recommended citation** ("How to cite" box on Home and References): set `RECOMMENDED` in
+  `src/components/CiteDicoogle.astro` to the file name (without `.yaml`) of a publication.
+- **GitHub stats** (stars, downloads, contributors on Home) refresh on every build; `src/data/github.ts`
+  holds the fallback values used if GitHub can't be reached.
+- **Quick start** commands live in `src/pages/downloads.astro`; re-check them if the release archive layout changes.
