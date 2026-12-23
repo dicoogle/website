@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: Web plugin generator
+org: Dicoogle team
+year: 2015
+summary: Yeoman generator that scaffolds new web UI plugins.
+link: https://github.com/dicoogle/generator-dicoogle-webplugin

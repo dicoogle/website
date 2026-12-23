@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: Classification API
+org: Eduardo Pinho
+year: 2016
+summary: API and specification for image classifiers that run inside Dicoogle.
+link: https://github.com/Enet4/dicoogle-classification-api

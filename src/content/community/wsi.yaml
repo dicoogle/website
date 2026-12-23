@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: Whole-slide imaging
+org: Dicoogle team
+year: 2016
+summary: Viewer and tools for digital pathology (whole-slide microscopy) in Dicoogle.
+link: https://github.com/bioinformatics-ua/dicoogle-wholeslideimaging

@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: community
+title: Web UI plugins
+org: Pikachudy
+year: 2023
+summary: A set of web UI plugins for the Dicoogle web app.
+link: https://github.com/Pikachudy/DicoogleWebPlugins

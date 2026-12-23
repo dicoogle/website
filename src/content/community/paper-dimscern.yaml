@@ -1,0 +1,10 @@
+kind: paper
+usage: evaluated
+title: "DIMScern: A Framework for Discerning DIMSE Services on Remote Medical Devices"
+org: Kangwon National University
+country: South Korea
+year: 2024
+venue: Sensors
+doi: 10.3390/s24237470
+link: https://doi.org/10.3390/s24237470
+summary: A security-research tool that identifies which DICOM network services a device exposes. Dicoogle was one of 22 DICOM implementations it was tested against, alongside Orthanc and ConQuest.

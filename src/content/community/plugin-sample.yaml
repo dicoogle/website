@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: Plugin sample
+org: Dicoogle team
+year: 2014
+summary: Starting point for new Dicoogle plugins, with examples of every plugin type.
+link: https://github.com/dicoogle/dicoogle-plugin-sample

@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: Python client
+org: Dicoogle team
+year: 2013
+summary: Python wrapper for the Dicoogle web services.
+link: https://github.com/bioinformatics-ua/dicoogle-python

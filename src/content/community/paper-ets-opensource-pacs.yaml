@@ -1,0 +1,10 @@
+kind: paper
+usage: evaluated
+title: Assessing Available Open-Source PACS Options
+org: École de technologie supérieure, Montreal
+country: Canada
+year: 2023
+venue: Journal of Digital Imaging
+doi: 10.1007/s10278-021-00435-4
+link: https://doi.org/10.1007/s10278-021-00435-4
+summary: Compared open-source PACS to choose one for a university hospital in Guinea, and ranked Dicoogle among the four most mature options, with Orthanc, DCM4CHE and DCMTK.

@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: Cassandra plugin
+org: Dicoogle team
+year: 2025
+summary: Index, query and storage plugins that keep DICOM metadata and images in Apache Cassandra, a distributed database.
+link: https://github.com/dicoogle/dicoogle-cassandra

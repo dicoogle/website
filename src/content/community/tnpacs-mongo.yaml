@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: community
+title: MongoDB plugins
+org: TNPACS
+year: 2020
+summary: Storage, index and query plugins backed by MongoDB.
+link: https://github.com/TNPACS/dicoogle-mongo-plugin

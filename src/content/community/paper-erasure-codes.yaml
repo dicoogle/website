@@ -1,0 +1,10 @@
+kind: paper
+usage: used
+title: Evaluating Erasure Codes in Dicoogle PACS
+org: University of Granada, UAEH and UDLA
+country: Spain
+year: 2022
+venue: IEEE Access
+doi: 10.1109/ACCESS.2022.3187119
+link: https://doi.org/10.1109/ACCESS.2022.3187119
+summary: Built a Reed-Solomon erasure-code plugin for Dicoogle's storage layer to make the archive fault tolerant, and measured parallel encoding and decoding on X-ray and CT images.

@@ -1,0 +1,8 @@
+kind: highlight
+label: Security research
+title: Challenge project in DARPA's AI Cyber Challenge
+org: DARPA AIxCC
+country: United States
+year: 2025
+summary: Dicoogle is listed among the open-source Java projects that autonomous AI systems analysed in the AIxCC final competition, where they looked for vulnerabilities and patched them.
+link: https://arxiv.org/abs/2602.07666

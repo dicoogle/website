@@ -1,0 +1,10 @@
+kind: paper
+usage: used
+title: User Centred Design and Implementation of Useful Picture Archiving and Communication Systems for Effective Radiological Workflows in Public Health Facilities in Zambia
+org: University of Zambia and University Teaching Hospitals, Lusaka
+country: Zambia
+year: 2024
+venue: Communications in Computer and Information Science (Springer)
+doi: 10.1007/978-3-031-64881-6_10
+link: https://doi.org/10.1007/978-3-031-64881-6_10
+summary: Compared five open-source PACS and chose Dicoogle as the base of a prototype PACS server for Zambian public hospitals. They reworked the front end, added password authentication and assessed its usefulness with radiology staff.

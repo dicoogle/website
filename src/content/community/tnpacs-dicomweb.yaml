@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: community
+title: DICOMweb plugin
+org: TNPACS
+year: 2020
+summary: DICOMweb search (QIDO-RS) and retrieval (WADO-RS) services for Dicoogle.
+link: https://github.com/TNPACS/dicoogle-dicomweb-plugin

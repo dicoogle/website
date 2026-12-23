@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: NIfTI converter
+org: Eduardo Pinho
+year: 2017
+summary: Uploads NIfTI-1 neuroimaging files and stores them in Dicoogle as DICOM.
+link: https://github.com/Enet4/dicoogle-nifti

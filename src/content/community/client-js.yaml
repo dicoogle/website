@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: team
+title: JavaScript client
+org: Dicoogle team
+year: 2015
+summary: TypeScript/JavaScript client for the Dicoogle web API, used by the web app and web UI plugins.
+link: https://github.com/dicoogle/dicoogle-client-js

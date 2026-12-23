@@ -2,6 +2,7 @@ export const nav = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/documentation', label: 'Documentation' },
+  { href: '/community', label: 'Community' },
   { href: '/downloads', label: 'Download' },
 ];
 

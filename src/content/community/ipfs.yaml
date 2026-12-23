@@ -1,0 +1,7 @@
+kind: plugin
+maintainer: community
+title: IPFS storage
+org: BMD Software
+year: 2018
+summary: Stores DICOM files on IPFS, the peer-to-peer InterPlanetary File System.
+link: https://github.com/BMDSoftware/dicoogle-ipfs-storage

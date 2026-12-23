@@ -1,0 +1,354 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
+import { getCitations, normalizeDoi } from '../data/openalex';
+
+const all = (await getCollection('community')).map((e) => e.data);
+const byYear = (a: { year: number; title: string }, b: { year: number; title: string }) =>
+  b.year - a.year || a.title.localeCompare(b.title);
+
+const highlights = all.filter((e) => e.kind === 'highlight').sort(byYear);
+const papers = all.filter((e) => e.kind === 'paper').sort(byYear);
+const plugins = all.filter((e) => e.kind === 'plugin');
+const teamPlugins = plugins.filter((p) => p.maintainer !== 'community').sort((a, b) => a.title.localeCompare(b.title));
+const communityPlugins = plugins.filter((p) => p.maintainer === 'community').sort(byYear);
+
+// Citation counts: the team's own papers (from /references) and the community papers above.
+const refs = (await getCollection('references')).map((e) => e.data);
+const refDois = refs.map((r) => (r.link ? normalizeDoi(r.link) : null)).filter((d): d is string => !!d);
+const paperDois = papers.map((p) => (p.doi ? normalizeDoi(p.doi) : null)).filter((d): d is string => !!d);
+const citations = await getCitations([...refDois, ...paperDois]);
+const totalCitations = refDois.reduce((sum, d) => sum + (citations.get(d) ?? 0), 0);
+
+const countries = new Set(all.filter((e) => e.kind !== 'plugin' && e.country).map((e) => e.country));
+
+const stats = [
+  totalCitations > 0 && { value: `${Math.floor(totalCitations / 10) * 10}+`, label: 'citations of Dicoogle papers', href: '/references' },
+  papers.length > 0 && { value: String(papers.length), label: 'studies by other research groups', href: '#research' },
+  countries.size > 2 && { value: String(countries.size), label: 'countries in these pages', href: '#research' },
+  { value: String(plugins.length), label: 'plugins and tools', href: '#plugins' },
+].filter(Boolean) as { value: string; label: string; href: string }[];
+
+const suggestUrl =
+  'https://github.com/dicoogle/website/issues/new?' +
+  new URLSearchParams({
+    title: 'Community: add <project or paper>',
+    body: 'Name:\nOrganisation / country:\nLink (paper DOI, repository or website):\nHow is Dicoogle used?\n',
+  }).toString();
+---
+
+<Layout
+  title="Community"
+  description="Who uses Dicoogle: companies, research groups from around the world, and the plugins and tools built for the open-source PACS."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Community</span>
+      <h1>Dicoogle in the wild</h1>
+      <p>
+        Dicoogle is developed at the University of Aveiro, and is used, studied and extended by people around the
+        world. Here are some of them.
+      </p>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="container stats">
+      {
+        stats.map((s) => (
+          <a class="stat" href={s.href.startsWith('#') ? s.href : url(s.href)}>
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Highlights</span>
+        <h2>Beyond the lab</h2>
+      </div>
+      <div class="grid grid-2">
+        {
+          highlights.map((h) => (
+            <a class="card hl" href={h.link} rel="noopener">
+              <span class="tag">{h.label}</span>
+              <h3>{h.title}</h3>
+              <p class="meta">
+                {h.org}
+                {h.country && ` · ${h.country}`} · {h.year}
+              </p>
+              <p>{h.summary}</p>
+              <span class="link-arrow">Read more</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    papers.length > 0 && (
+      <section class="section section-alt" id="research">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Research</span>
+            <h2>Studies by other groups</h2>
+            <p>
+              Published work by research groups outside the Dicoogle team that built on Dicoogle or evaluated it. The
+              team's own publications are on the{' '}<a href={url('/references')}>References</a> page.
+            </p>
+          </div>
+          <ol class="papers">
+            {papers.map((p) => {
+              const d = p.doi ? normalizeDoi(p.doi) : null;
+              const cites = d ? citations.get(d) : undefined;
+              return (
+                <li class="paper">
+                  <div class="paper-year">{p.year}</div>
+                  <div>
+                    <div class="paper-tags">
+                      {p.usage && <span class={`tag tag-${p.usage}`}>{p.usage === 'used' ? 'Built on Dicoogle' : 'Evaluated Dicoogle'}</span>}
+                      {p.country && <span class="country">{p.country}</span>}
+                    </div>
+                    <h3>
+                      <a href={p.link} rel="noopener">{p.title}</a>
+                    </h3>
+                    <p class="meta">
+                      {p.org}
+                      {p.venue && ` · ${p.venue}`}
+                      {cites ? ` · cited ${cites}×` : ''}
+                    </p>
+                    <p>{p.summary}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="plugins">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ecosystem</span>
+        <h2>Plugins and tools</h2>
+        <p>
+          Dicoogle is built around plugins for storage, indexing, query and the web interface. Start from the{' '}
+          <a href="https://github.com/dicoogle/dicoogle-plugin-sample" rel="noopener">plugin sample</a> or the{' '}
+          <a href="https://bioinformatics-ua.github.io/dicoogle-learning-pack/" rel="noopener">Learning Pack</a>.
+        </p>
+      </div>
+
+      <h3 class="sub">From the community</h3>
+      <div class="grid plugin-grid">
+        {
+          communityPlugins.map((p) => (
+            <a class="card plugin" href={p.link} rel="noopener">
+              <h4>{p.title}</h4>
+              <p class="meta">
+                {p.org} · {p.year}
+              </p>
+              <p>{p.summary}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <h3 class="sub">From the Dicoogle team</h3>
+      <div class="grid plugin-grid">
+        {
+          teamPlugins.map((p) => (
+            <a class="card plugin" href={p.link} rel="noopener">
+              <h4>{p.title}</h4>
+              <p class="meta">
+                {p.org} · {p.year}
+              </p>
+              <p>{p.summary}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container more">
+      <div>
+        <h2>Using Dicoogle?</h2>
+        <p>Tell us about your project, paper or plugin and we'll add it to this page.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={suggestUrl} rel="noopener">Suggest on GitHub</a>
+        <a class="btn btn-outline" href={url('/about')}>Contact the team</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .stats-band {
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+  .stat {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .stat strong {
+    font-size: 2rem;
+    color: var(--brand);
+    line-height: 1.1;
+  }
+  .stat span {
+    color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+  .section-head a {
+    color: var(--brand);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand);
+    background: var(--brand-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+  .tag-evaluated {
+    color: #7a5a2e;
+    background: #f6ecdf;
+  }
+  .meta {
+    font-size: 0.92rem;
+    color: var(--ink-3) !important;
+    margin: 0.25rem 0 0.75rem;
+  }
+  .hl {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  .hl .tag {
+    align-self: flex-start;
+  }
+  .hl h3 {
+    margin: 0.9rem 0 0;
+    font-size: 1.35rem;
+  }
+  .hl p:not(.meta) {
+    flex: 1;
+  }
+  .hl .link-arrow {
+    color: var(--brand);
+  }
+  .papers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  .paper {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .paper-year {
+    font-weight: 700;
+    color: var(--brand);
+    font-size: 1.15rem;
+  }
+  .paper-tags {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .country {
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+  .paper h3 {
+    font-size: 1.1rem;
+    margin: 0.6rem 0 0;
+  }
+  .paper h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .paper h3 a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .paper p:last-child {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .sub {
+    font-size: 1.1rem;
+    margin: 2rem 0 1rem;
+    color: var(--ink-2);
+  }
+  .plugin-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .plugin {
+    padding: 1.35rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .plugin h4 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .plugin p:last-child {
+    font-size: 0.95rem;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .more h2 {
+    font-size: 1.6rem;
+  }
+  .more p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    .paper {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
