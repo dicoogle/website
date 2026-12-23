@@ -73,6 +73,24 @@ The site is static: content changes go live when the site is rebuilt. The deploy
 
   Harvard and APA citations are generated automatically. A missing or invalid field fails the build with a
   message naming the file, so a broken entry can't be deployed.
+- **Community page** (`/community`): one YAML file per item in `src/content/community/`, with
+  `kind: highlight | project | paper | plugin`. Every item shows its source: list them under `sources`
+  (label + url), or leave it out and the page uses the `doi` or the GitHub `link`. Only add papers that used or
+  evaluated Dicoogle (`usage: used | evaluated`), not ones that just cite it. Citation counts come from OpenAlex at
+  build time; if it can't be reached, the counts are simply hidden.
+
+  ```yaml
+  kind: project
+  title: My Project
+  org: Lead institution and partners
+  funding: Programme, grant number   # optional
+  period: 2021–2024                  # optional
+  summary: What the project did with Dicoogle.
+  link: https://project-website.example
+  sources:
+    - label: 'Author et al., "Paper title", Journal 2024'
+      url: https://doi.org/...
+  ```
 - **Contact details / links:** edit `src/data/site.ts`.
 - **Recommended citation** ("How to cite" box on Home and References): set `RECOMMENDED` in
   `src/components/CiteDicoogle.astro` to the file name (without `.yaml`) of a publication.

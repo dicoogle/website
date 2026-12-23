@@ -1,0 +1,11 @@
+kind: project
+title: SCREEN-DR
+org: University of Aveiro and partners
+funding: CMU Portugal / FCT and FEDER (CMUP-ERI/TIC/0028/2014)
+summary: A collaborative platform to annotate retinal images and train algorithms for diabetic retinopathy screening, built on the Dicoogle ecosystem and deployed in the project's production environment.
+link: https://doi.org/10.1016/j.ijmedinf.2018.10.005
+sources:
+  - label: 'Pedrosa et al., "SCREEN-DR: Collaborative platform for diabetic retinopathy", Int J Med Inform 2018'
+    url: https://doi.org/10.1016/j.ijmedinf.2018.10.005
+  - label: 'Lebre et al., J Med Syst 2022, Table 2'
+    url: https://doi.org/10.1007/s10916-022-01867-3

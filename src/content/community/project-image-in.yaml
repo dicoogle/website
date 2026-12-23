@@ -1,0 +1,11 @@
+kind: project
+title: IMAGE-IN
+org: European training network on imaging infections
+funding: Horizon 2020 Marie Skłodowska-Curie ITN, grant 861122
+summary: Converted confocal, whole-slide and FIB-SEM microscopy images to DICOM, indexed them in Dicoogle and opened them in a standard medical image viewer.
+link: http://image-in-itn.eu/
+sources:
+  - label: 'Gupta et al., "DICOMization of Proprietary Files Obtained from Confocal, Whole-Slide, and FIB-SEM Microscope Scanners", Sensors 2022'
+    url: https://doi.org/10.3390/s22062322
+  - label: 'image-in-itn.eu'
+    url: http://image-in-itn.eu/

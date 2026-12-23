@@ -1,0 +1,10 @@
+kind: highlight
+label: Interoperability
+title: 2025 DICOM Whole-Slide Imaging Connectathon
+org: BMD Software, with vendors from the DICOM WSI community
+year: 2025
+summary: Dicoogle was tested in the 2025 DICOM WSI Connectathon as an image archive and as an image viewer, exchanging whole-slide images with other vendors' systems.
+link: https://doi.org/10.1016/j.jpi.2026.100657
+sources:
+  - label: 'Clunie et al., "Report on the 2025 DICOM WSI Connectathon", J Pathol Inform 2026'
+    url: https://doi.org/10.1016/j.jpi.2026.100657

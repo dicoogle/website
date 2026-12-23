@@ -9,5 +9,5 @@ link: https://arxiv.org/abs/2602.07666
 sources:
   - label: 'Zhang et al., "SoK: DARPA''s AI Cyber Challenge (AIxCC)", arXiv:2602.07666, Table 1'
     url: https://arxiv.org/abs/2602.07666
-  - label: github.com/AIxCyberChallenge/afc-dicoogle
+  - label: 'github.com/AIxCyberChallenge/afc-dicoogle'
     url: https://github.com/AIxCyberChallenge/afc-dicoogle

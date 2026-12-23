@@ -23,18 +23,23 @@ const references = defineCollection({
 /**
  * Entries shown on /community — one YAML file each in src/content/community/.
  *  - highlight: notable third-party adoption (companies, competitions, standards events)
+ *  - project:   funded research and innovation projects that used Dicoogle
  *  - paper:     research by other groups that used or evaluated Dicoogle
  *  - plugin:    plugins and tools built for Dicoogle, by the team or the community
  */
 const community = defineCollection({
   loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/community' }),
   schema: z.object({
-    kind: z.enum(['highlight', 'paper', 'plugin']),
+    kind: z.enum(['highlight', 'project', 'paper', 'plugin']),
     title: z.string(),
     /** Who did it: company, institution or GitHub owner. */
     org: z.string(),
     country: z.string().optional(),
-    year: z.number().int().min(1990).max(2100),
+    /** Optional for projects (use `period` instead when the dates are known). */
+    year: z.number().int().min(1990).max(2100).optional(),
+    period: z.string().optional(),
+    /** For projects: programme and grant numbers. */
+    funding: z.string().optional(),
     summary: z.string(),
     link: z.url(),
     /** For papers: shown as the venue line and used to fetch citation counts. */

@@ -5,10 +5,14 @@ import { url } from '../lib/url';
 import { getCitations, normalizeDoi } from '../data/openalex';
 
 const all = (await getCollection('community')).map((e) => e.data);
-const byYear = (a: { year: number; title: string }, b: { year: number; title: string }) =>
-  b.year - a.year || a.title.localeCompare(b.title);
+const byYear = (a: { year?: number; title: string }, b: { year?: number; title: string }) =>
+  (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title);
 
 const highlights = all.filter((e) => e.kind === 'highlight').sort(byYear);
+// Projects: current ones first (no end date), then alphabetical; the funding overview last.
+const projects = all
+  .filter((e) => e.kind === 'project')
+  .sort((a, b) => Number(a.title.startsWith('FCT')) - Number(b.title.startsWith('FCT')) || Number(!!a.period) - Number(!!b.period) || a.title.localeCompare(b.title));
 const papers = all.filter((e) => e.kind === 'paper').sort(byYear);
 const plugins = all.filter((e) => e.kind === 'plugin');
 const teamPlugins = plugins.filter((p) => p.maintainer !== 'community').sort((a, b) => a.title.localeCompare(b.title));
@@ -25,6 +29,7 @@ const countries = new Set(all.filter((e) => e.kind !== 'plugin' && e.country).ma
 
 const stats = [
   totalCitations > 0 && { value: `${Math.floor(totalCitations / 10) * 10}+`, label: 'citations of Dicoogle papers', href: '/references' },
+  projects.length > 0 && { value: String(projects.filter((p) => !p.title.startsWith('FCT')).length), label: 'funded projects built on it', href: '#projects' },
   papers.length > 0 && { value: String(papers.length), label: 'studies by other research groups', href: '#research' },
   countries.size > 2 && { value: String(countries.size), label: 'countries in these pages', href: '#research' },
   { value: String(plugins.length), label: 'plugins and tools', href: '#plugins' },
@@ -77,7 +82,7 @@ const suggestUrl =
     </div>
     <p class="container stats-note">
       Citations: <a href="https://openalex.org" rel="noopener">OpenAlex</a>, for the papers on the References page
-      that have a DOI, updated at every build. Studies, countries and plugins: the items on this page, each with its
+      that have a DOI, updated at every build. Projects, studies, countries and plugins: the items on this page, each with its
       source.
     </p>
   </section>
@@ -96,7 +101,8 @@ const suggestUrl =
               <h3>{h.title}</h3>
               <p class="meta">
                 {h.org}
-                {h.country && ` · ${h.country}`} · {h.year}
+                {h.country && ` · ${h.country}`}
+                {h.year && ` · ${h.year}`}
               </p>
               <p>{h.summary}</p>
               <p class="source">
@@ -115,9 +121,48 @@ const suggestUrl =
     </div>
   </section>
 
+
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Projects</span>
+        <h2>Research and innovation projects</h2>
+        <p>Funded projects that built their platforms on Dicoogle, in pathology, mammography, ophthalmology, microscopy and AI.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          projects.map((p) => (
+            <article class:list={['card proj', { 'proj-wide': p.title.startsWith('FCT') }]}>
+              <h3>{p.link.includes('doi.org') ? p.title : <a href={p.link} rel="noopener">{p.title}</a>}</h3>
+              <p class="meta">
+                {p.org}
+                {p.period && ` · ${p.period}`}
+              </p>
+              <p>{p.summary}</p>
+              {p.funding && (
+                <p class="funding-line">
+                  <strong>Funding:</strong> {p.funding}
+                </p>
+              )}
+              <p class="source">
+                Source:{' '}
+                {sourcesOf(p).map((s, i) => (
+                  <>
+                    {i > 0 && '; '}
+                    <a href={s.url} rel="noopener">{s.label}</a>
+                  </>
+                ))}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   {
     papers.length > 0 && (
-      <section class="section section-alt" id="research">
+      <section class="section" id="research">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">Research</span>
@@ -167,7 +212,7 @@ const suggestUrl =
     )
   }
 
-  <section class="section" id="plugins">
+  <section class="section section-alt" id="plugins">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Ecosystem</span>
@@ -233,7 +278,7 @@ const suggestUrl =
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="container more">
       <div>
         <h2>Using Dicoogle?</h2>
@@ -310,6 +355,32 @@ const suggestUrl =
   }
   .hl p:not(.meta) {
     flex: 1;
+  }
+  .proj {
+    display: flex;
+    flex-direction: column;
+  }
+  .proj h3 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .proj h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .proj h3 a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .proj p:not(.meta):not(.source):not(.funding-line) {
+    flex: 1;
+  }
+  .proj-wide {
+    grid-column: 1 / -1;
+  }
+  .funding-line {
+    font-size: 0.88rem;
+    margin: 0;
   }
   .source {
     font-size: 0.85rem;

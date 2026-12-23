@@ -1,0 +1,15 @@
+kind: project
+title: FCT research grants
+org: Fundação para a Ciência e a Tecnologia (FCT)
+funding: PTDC/EIA-EIA/104428/2008; PTDC/EEI-ESS/6815/2014; NETDIAMOND, POCI-01-0145-FEDER-016385
+summary: Portuguese public funding behind Dicoogle's development, from the original peer-to-peer PACS and its content-based retrieval to the teaching and research framework and the open-source platform of today.
+link: https://www.fct.pt/
+sources:
+  - label: 'Dicoogle P2P PACS, J Digit Imaging 2011'
+    url: https://doi.org/10.1007/s10278-010-9347-9
+  - label: 'Profiled CBIR, PLoS ONE 2013'
+    url: https://doi.org/10.1371/journal.pone.0061888
+  - label: 'Teaching and research framework, ISCC 2020'
+    url: https://doi.org/10.1109/ISCC50000.2020.9219545
+  - label: 'Dicoogle Open Source, J Med Syst 2022'
+    url: https://doi.org/10.1007/s10916-022-01867-3

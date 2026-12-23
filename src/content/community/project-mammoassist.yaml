@@ -1,0 +1,11 @@
+kind: project
+title: MammoAssist
+org: BMD Software
+period: completed in 2019
+summary: A computer-aided diagnosis tool that detects microcalcifications in mammograms, integrated into the viewer of PACScenter, BMD Software's PACS built on Dicoogle. Validated by breast cancer physicians in Portuguese centres.
+link: https://www.bmd-software.com/news/automatic-detection-of-microcalcifications-in-mammography-outcomes-of-the-mammoassist-project/
+sources:
+  - label: 'BMD Software, MammoAssist outcomes'
+    url: https://www.bmd-software.com/news/automatic-detection-of-microcalcifications-in-mammography-outcomes-of-the-mammoassist-project/
+  - label: 'Lebre et al., "Dicoogle Open Source", J Med Syst 2022 (PACScenter is built on Dicoogle)'
+    url: https://doi.org/10.1007/s10916-022-01867-3

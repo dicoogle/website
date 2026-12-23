@@ -1,0 +1,10 @@
+kind: project
+title: iPATH
+org: BMD Software, Centro de Computação Gráfica and the Faculty of Medicine of the University of Coimbra
+summary: An intelligent network centre for digital pathology. Its cloud platform for remote review of slides is built on Dicoogle, and was validated by pathologists with 566 slides and a mitosis-detection algorithm.
+link: https://www.bmd-software.com/news/ipath-an-intelligent-network-center-for-digital-pathology/
+sources:
+  - label: 'Jesus et al., "Personalizable AI platform for universal access to research and diagnosis in digital pathology", Comput Methods Programs Biomed 2023'
+    url: https://doi.org/10.1016/j.cmpb.2023.107787
+  - label: 'BMD Software, iPATH'
+    url: https://www.bmd-software.com/news/ipath-an-intelligent-network-center-for-digital-pathology/

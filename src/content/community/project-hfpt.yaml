@@ -1,0 +1,11 @@
+kind: project
+title: Health from Portugal (HfPT)
+org: Agenda Mobilizadora, with BMD Software among the partners
+funding: Portuguese Recovery and Resilience Plan (PRR), grant C644937233-00000047
+summary: A national agenda for advanced health technologies. It co-funded the integration of AI services into Dicoogle.
+link: https://www.bmd-software.com/research-hfpt-health-from-portugal/
+sources:
+  - label: 'Jesus et al., J Imaging Inform Med 2026 (funding statement)'
+    url: https://doi.org/10.1007/s10278-026-01856-9
+  - label: 'BMD Software, HfPT'
+    url: https://www.bmd-software.com/research-hfpt-health-from-portugal/

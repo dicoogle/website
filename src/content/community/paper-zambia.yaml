@@ -9,7 +9,7 @@ doi: 10.1007/978-3-031-64881-6_10
 link: https://doi.org/10.1007/978-3-031-64881-6_10
 summary: Compared five open-source PACS and chose Dicoogle as the base of a prototype PACS server for Zambian public hospitals. They reworked the front end, added password authentication and assessed its usefulness with radiology staff.
 sources:
-  - label: DOI 10.1007/978-3-031-64881-6_10
+  - label: 'DOI 10.1007/978-3-031-64881-6_10'
     url: https://doi.org/10.1007/978-3-031-64881-6_10
-  - label: authors' preprint (University of Zambia DataLab)
+  - label: 'authors'' preprint (University of Zambia DataLab)'
     url: https://datalab.unza.zm/sites/default/files/2024-06/paper-emiz24-pacs_prototype_usefulness_evaluation.pdf

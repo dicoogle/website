@@ -1,0 +1,11 @@
+kind: project
+title: AI-MultiTrack
+org: Eurostars consortium with BMD Software
+funding: Eurostars-3 (project 7402); Centro 2030 / FEDER (CENTRO-01-0247-FEDER-02590100)
+summary: AI and image co-registration to detect and follow up abdominal injuries. The project co-funded the plugin-based architecture that runs AI services inside Dicoogle.
+link: https://doi.org/10.1007/s10278-026-01856-9
+sources:
+  - label: 'Jesus et al., "A Plugin-Based Architecture for Integrating AI Services in an Open-Source PACS", J Imaging Inform Med 2026 (funding statement)'
+    url: https://doi.org/10.1007/s10278-026-01856-9
+  - label: 'bastiao.org, projects'
+    url: https://bastiao.org/#projects
