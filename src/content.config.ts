@@ -45,6 +45,11 @@ const community = defineCollection({
     /** For plugins: maintained by the Dicoogle team or by the community. */
     maintainer: z.enum(['team', 'community']).optional(),
     label: z.string().optional(),
+    /**
+     * Where the claim comes from, shown under each item. Optional: when omitted the page
+     * derives it from `doi` or a GitHub `link` (e.g. "DOI 10.1109/…", "github.com/owner/repo").
+     */
+    sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1).optional(),
   }),
 });
 

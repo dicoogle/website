@@ -6,3 +6,8 @@ country: United States
 year: 2025
 summary: Dicoogle is listed among the open-source Java projects that autonomous AI systems analysed in the AIxCC final competition, where they looked for vulnerabilities and patched them.
 link: https://arxiv.org/abs/2602.07666
+sources:
+  - label: 'Zhang et al., "SoK: DARPA''s AI Cyber Challenge (AIxCC)", arXiv:2602.07666, Table 1'
+    url: https://arxiv.org/abs/2602.07666
+  - label: github.com/AIxCyberChallenge/afc-dicoogle
+    url: https://github.com/AIxCyberChallenge/afc-dicoogle

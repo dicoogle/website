@@ -6,3 +6,10 @@ country: United States
 year: 2022
 summary: A two-part series on the AWS Open Source Blog, with CloudFormation templates, that shows how to deploy a secure Dicoogle DICOM server on AWS.
 link: https://aws.amazon.com/blogs/opensource/running-dicoogle-an-open-source-pacs-solution-on-aws-part-1
+sources:
+  - label: AWS Open Source Blog, part 1
+    url: https://aws.amazon.com/blogs/opensource/running-dicoogle-an-open-source-pacs-solution-on-aws-part-1
+  - label: part 2
+    url: https://aws.amazon.com/blogs/opensource/running-dicoogle-an-open-source-pacs-solution-on-aws-part-2
+  - label: github.com/aws-samples/dicoogle-on-aws
+    url: https://github.com/aws-samples/dicoogle-on-aws

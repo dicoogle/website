@@ -30,6 +30,17 @@ const stats = [
   { value: String(plugins.length), label: 'plugins and tools', href: '#plugins' },
 ].filter(Boolean) as { value: string; label: string; href: string }[];
 
+type Entry = (typeof all)[number];
+/** The sources shown under an item: explicit ones, else derived from the DOI or GitHub link. */
+function sourcesOf(e: Entry): { label: string; url: string }[] {
+  if (e.sources) return e.sources;
+  const doi = e.doi ? normalizeDoi(e.doi) : null;
+  if (doi) return [{ label: `DOI ${e.doi}`, url: `https://doi.org/${doi}` }];
+  const gh = e.link.match(/^https:\/\/github\.com\/([^/]+\/[^/#?]+)/);
+  if (gh) return [{ label: `github.com/${gh[1]}`, url: e.link }];
+  return [{ label: new URL(e.link).hostname.replace(/^www\./, ''), url: e.link }];
+}
+
 const suggestUrl =
   'https://github.com/dicoogle/website/issues/new?' +
   new URLSearchParams({
@@ -64,6 +75,11 @@ const suggestUrl =
         ))
       }
     </div>
+    <p class="container stats-note">
+      Citations: <a href="https://openalex.org" rel="noopener">OpenAlex</a>, for the papers on the References page
+      that have a DOI, updated at every build. Studies, countries and plugins: the items on this page, each with its
+      source.
+    </p>
   </section>
 
   <section class="section">
@@ -75,7 +91,7 @@ const suggestUrl =
       <div class="grid grid-2">
         {
           highlights.map((h) => (
-            <a class="card hl" href={h.link} rel="noopener">
+            <article class="card hl">
               <span class="tag">{h.label}</span>
               <h3>{h.title}</h3>
               <p class="meta">
@@ -83,8 +99,16 @@ const suggestUrl =
                 {h.country && ` · ${h.country}`} · {h.year}
               </p>
               <p>{h.summary}</p>
-              <span class="link-arrow">Read more</span>
-            </a>
+              <p class="source">
+                Source:{' '}
+                {sourcesOf(h).map((s, i) => (
+                  <>
+                    {i > 0 && '; '}
+                    <a href={s.url} rel="noopener">{s.label}</a>
+                  </>
+                ))}
+              </p>
+            </article>
           ))
         }
       </div>
@@ -124,6 +148,15 @@ const suggestUrl =
                       {cites ? ` · cited ${cites}×` : ''}
                     </p>
                     <p>{p.summary}</p>
+                    <p class="source">
+                        Source:{' '}
+                        {sourcesOf(p).map((s, i) => (
+                          <>
+                            {i > 0 && '; '}
+                            <a href={s.url} rel="noopener">{s.label}</a>
+                          </>
+                        ))}
+                      </p>
                   </div>
                 </li>
               );
@@ -150,13 +183,24 @@ const suggestUrl =
       <div class="grid plugin-grid">
         {
           communityPlugins.map((p) => (
-            <a class="card plugin" href={p.link} rel="noopener">
-              <h4>{p.title}</h4>
+            <article class="card plugin">
+              <h4>
+                <a href={p.link} rel="noopener">{p.title}</a>
+              </h4>
               <p class="meta">
                 {p.org} · {p.year}
               </p>
               <p>{p.summary}</p>
-            </a>
+              <p class="source">
+                Source:{' '}
+                {sourcesOf(p).map((s, i) => (
+                  <>
+                    {i > 0 && '; '}
+                    <a href={s.url} rel="noopener">{s.label}</a>
+                  </>
+                ))}
+              </p>
+            </article>
           ))
         }
       </div>
@@ -165,13 +209,24 @@ const suggestUrl =
       <div class="grid plugin-grid">
         {
           teamPlugins.map((p) => (
-            <a class="card plugin" href={p.link} rel="noopener">
-              <h4>{p.title}</h4>
+            <article class="card plugin">
+              <h4>
+                <a href={p.link} rel="noopener">{p.title}</a>
+              </h4>
               <p class="meta">
                 {p.org} · {p.year}
               </p>
               <p>{p.summary}</p>
-            </a>
+              <p class="source">
+                Source:{' '}
+                {sourcesOf(p).map((s, i) => (
+                  <>
+                    {i > 0 && '; '}
+                    <a href={s.url} rel="noopener">{s.label}</a>
+                  </>
+                ))}
+              </p>
+            </article>
           ))
         }
       </div>
@@ -245,8 +300,6 @@ const suggestUrl =
   .hl {
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    color: inherit;
   }
   .hl .tag {
     align-self: flex-start;
@@ -258,8 +311,31 @@ const suggestUrl =
   .hl p:not(.meta) {
     flex: 1;
   }
-  .hl .link-arrow {
+  .source {
+    font-size: 0.85rem;
+    color: var(--ink-3) !important;
+    margin: 0.75rem 0 0 !important;
+    overflow-wrap: anywhere;
+  }
+  .source a {
     color: var(--brand);
+  }
+  .stats-note {
+    font-size: 0.82rem;
+    color: var(--ink-3);
+    margin-top: -0.75rem;
+    padding-bottom: 1.25rem;
+  }
+  .stats-note a {
+    color: inherit;
+  }
+  .plugin h4 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .plugin h4 a:hover {
+    color: var(--brand);
+    text-decoration: underline;
   }
   .papers {
     list-style: none;
@@ -306,8 +382,7 @@ const suggestUrl =
     color: var(--brand);
     text-decoration: underline;
   }
-  .paper p:last-child {
-    margin: 0;
+  .paper p {
     color: var(--ink-2);
   }
   .sub {
@@ -321,15 +396,19 @@ const suggestUrl =
   }
   .plugin {
     padding: 1.35rem;
-    text-decoration: none;
-    color: inherit;
+    display: flex;
+    flex-direction: column;
+  }
+  .plugin p:not(.meta):not(.source) {
+    flex: 1;
   }
   .plugin h4 {
     margin: 0;
     font-size: 1.05rem;
   }
-  .plugin p:last-child {
+  .plugin p:not(.meta):not(.source) {
     font-size: 0.95rem;
+    margin-bottom: 0;
   }
   .more {
     display: flex;
